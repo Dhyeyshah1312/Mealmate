@@ -1,0 +1,22 @@
+{
+  "id": "/cook",
+  "name": "MealMate Cook View",
+  "short_name": "Today's menu",
+  "description": "Today's lunch and dinner, read-only.",
+  "start_url": "/cook",
+  "scope": "/cook",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#f8f5ee",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/icons/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/maskable-icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+User-agent: *
+# Private household app: only the sign-in page is public. Cook View and invite links carry
+# tokens in the URL fragment and must never be indexed.
+Disallow: /cook
+Disallow: /invite
+Allow: /

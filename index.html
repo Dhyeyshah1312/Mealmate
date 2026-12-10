@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f5ee" />
+    <meta
+      name="description"
+      content="Shared household meal planning, kitchen stock and Jain calendar."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="icon" href="/icons/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MealMate" />
+    <title>MealMate</title>
+  </head>
+  <body>
+    <script>
+      // The Cook View installs as its own app ("Today's menu") that opens on /cook.
+      if (location.pathname === '/cook' || location.pathname.indexOf('/cook/') === 0) {
+        var m = document.querySelector('link[rel="manifest"]');
+        if (m) m.setAttribute('href', '/cook.webmanifest');
+        document.title = "Today's menu · MealMate";
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

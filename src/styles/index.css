@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/*
+ * MealMate design tokens.
+ * Warm cream surfaces, sage primary, plus semantic tones reserved for specific meanings:
+ *   saffron    = Jain parva tithi (Pacham / Atham / Chovdas)
+ *   terracotta = public holidays & festivals
+ *   plum       = Sunday cook holiday
+ */
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', 'Noto Sans Gujarati', sans-serif;
+
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f5ee;
+  --color-cream-200: #efe9dc;
+  --color-cream-300: #e2d9c6;
+
+  --color-sage-50: #f2f6f1;
+  --color-sage-100: #e1eadf;
+  --color-sage-200: #c4d5c0;
+  --color-sage-300: #a0bb9a;
+  --color-sage-400: #7d9f76;
+  --color-sage-500: #5f7d5a;
+  --color-sage-600: #4c6648;
+  --color-sage-700: #3d5139;
+  --color-sage-800: #2f3e2c;
+  --color-sage-900: #222d20;
+
+  --color-ink: #1f2420;
+  --color-ink-muted: #5b635a;
+  --color-ink-subtle: #7c847a;
+
+  --color-saffron-50: #fdf3e1;
+  --color-saffron-100: #fae6c2;
+  --color-saffron-200: #f3d095;
+  --color-saffron-500: #d98a1c;
+  --color-saffron-700: #94590a;
+  --color-saffron-800: #73450a;
+
+  --color-terracotta-50: #fbece7;
+  --color-terracotta-500: #c0573e;
+  --color-terracotta-700: #8c3826;
+
+  --color-plum-50: #f4eef7;
+  --color-plum-500: #7a5c8a;
+  --color-plum-700: #57406a;
+
+  --color-amber-50: #fdf6df;
+  --color-amber-700: #8a6208;
+  --color-danger-50: #fcebea;
+  --color-danger-500: #c43c3c;
+  --color-danger-700: #8f2525;
+  --color-info-50: #eaf2f8;
+  --color-info-700: #2c5d82;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(31 36 32 / 0.04), 0 4px 16px rgb(31 36 32 / 0.05);
+  --shadow-raised: 0 2px 4px rgb(31 36 32 / 0.06), 0 12px 32px rgb(31 36 32 / 0.1);
+
+  --animate-sheet-up: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 160ms ease-out;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-100 text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sage-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

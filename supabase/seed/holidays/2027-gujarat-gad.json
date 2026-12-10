@@ -1,0 +1,891 @@
+{
+  "year": 2027,
+  "sources": [
+    {
+      "code": "gad-gj-2027",
+      "title": "Gujarat Government Gazette Extraordinary No. 187, Part IV-A: Public Holidays 2027 (Part I), Optional Holidays (Part II), Bank Holidays (Part III)",
+      "publisher": "General Administration Department, Government of Gujarat",
+      "reference": "Notification No. GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol; corrected by GS/35/2026/GAD/PBH/e-file/1/2026/4611/Protocol (16 Nov 2026, Extraordinary No. 188)",
+      "issued_on": "2026-11-04",
+      "url": "https://egazette.gujarat.gov.in/GazettesSearch.aspx",
+      "official": true,
+      "retrieved_on": "2026-12-03",
+      "notes": "Read from the official e-Gazette (search: Extraordinary / GAD / 2026, Extra No. 187 and No. 188). Unlike 2026, holidays on Sundays and 2nd/4th Saturdays are not declared."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "IN-GJ",
+      "types": ["state_public", "optional", "bank"],
+      "source": "gad-gj-2027",
+      "verified": true,
+      "complete": true,
+      "notes": "From the official GAD notification in the Gujarat Government Gazette."
+    },
+    {
+      "region": "IN-GJ",
+      "types": ["festival"],
+      "source": "gad-gj-2027",
+      "verified": true,
+      "complete": false,
+      "notes": "Only festivals named in the GAD notification that fall on a weekend. No full festival list is loaded."
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: મકરસંક્રાંતિ."
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: પ્રજાસત્તાક દિન."
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Maha Shivratri",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: મહા શિવરાત્રી (મહા વદ-૧૩)."
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Ramjan-Eid (Eid-Ul-Fitr) (1st Shawaal)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: રમજાન ઈદ (ઈદ-ઉલ-ફિત્ર). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-03-23",
+      "name": "Holi 2nd Day – Dhuleti",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: હોળી બીજો દિવસ (ધુળેટી)."
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: ગુડ ફ્રાઈડે."
+    },
+    {
+      "date": "2027-04-07",
+      "name": "Chetichand",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: ચેટીચાંદ."
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Dr. Baba Saheb Ambedkar Jayanti",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: ડૉ. બાબાસાહેબ આંબેડકર જયંતી."
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Shree Ram Navmi",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: શ્રી રામ નવમી (ચૈત્ર સુદ-૯)."
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Mahavir Janma Kalyanak",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: મહાવીર જન્મ કલ્યાણક."
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Bakri-Eid (Eid-Ul-Adha)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: બકરી ઈદ (ઈદ-ઉલ-અદહા). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-06-16",
+      "name": "Muharram (Ashoora)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: મહોરમ (આશૂરા). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: રક્ષાબંધન (શ્રાવણ સુદ-૧૫)."
+    },
+    {
+      "date": "2027-08-25",
+      "name": "Janmashtami (Shravan Vad-8)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: જન્માષ્ટમી (શ્રાવણ વદ-૮)."
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Samvatsari (Chaturthi Paksha)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: સંવત્સરી (ભાદ્રપદ સુદ-૪) (ચતુર્થી પક્ષ)."
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi Jayanti",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: મહાત્મા ગાંધીનો જન્મદિન."
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: દિવાળી (દિપાવલી)."
+    },
+    {
+      "date": "2027-10-30",
+      "name": "Vikram Samvat New Year Day (Besatu Varas)",
+      "type": "state_public",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarati: નૂતન વર્ષ દિન / વિક્રમ સંવત-૨૦૮૪, બેસતું વર્ષ (કારતક સુદ-૧)."
+    },
+    {
+      "date": "2027-05-08",
+      "name": "Bhagvan Shree Parshuram Jayanti (Vaishakh Sud-2)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a 2nd Saturday. Gujarati: ભગવાનશ્રી પરશુરામ જયંતી."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: સ્વાતંત્ર્ય દિન."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Parsi New Year Day – Pateti (Parsi Shahenshahi)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: પારસી નૂતન વર્ષ દિન (પતેતી)."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Eid-e-Meeladunnabi (Prophet Mohammad's Birthday)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: ઈદ-એ-મિલાદુન્નબી."
+    },
+    {
+      "date": "2027-10-09",
+      "name": "Dussehra (Vijaya Dashmi)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a 2nd Saturday. Gujarati: દશેરા (વિજયા દશમી)."
+    },
+    {
+      "date": "2027-10-31",
+      "name": "Sardar Vallabhbhai Patel's Birthday",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: સરદાર વલ્લભભાઈ પટેલનો જન્મદિન."
+    },
+    {
+      "date": "2027-10-31",
+      "name": "Bhai Bij",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: ભાઈબીજ (કારતક સુદ-૨)."
+    },
+    {
+      "date": "2027-11-14",
+      "name": "Guru Nanak Jayanti",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a Sunday. Gujarati: ગુરુ નાનક જયંતી (કારતક સુદ-૧૫)."
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Named in the GAD notification but not declared a holiday because it falls on a 4th Saturday. Gujarati: નાતાલ."
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Christian New Year Day",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-01-15",
+      "name": "Vasi Uttarayan (day after Makar Sankranti)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-02-19",
+      "name": "Vishvakarma Jayanti (Maha Sud-13)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-02-20",
+      "name": "Saint Shiromani Ravidasji Jayanti",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-02-23",
+      "name": "Dhani Matang Dev Jayanti",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-03-01",
+      "name": "Shahadat-e-Hazarat Ali",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-03-11",
+      "name": "Ramzan-Id (Id-Ul-Fitra) (2nd Shawaal)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Holi",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-04-07",
+      "name": "Gudi Padvo (Chaitra Sud-1)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Hatkeshvar Jayanti",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-04-20",
+      "name": "Hanuman Jayanti (Chaitra Sud-15)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-04-22",
+      "name": "Zarthost-no-Disho (Parsi Kadmi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-04-22",
+      "name": "Pesah (1st Day) (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-05-10",
+      "name": "Shree Adhya Jagadguru Shankaracharya Jayanti (Vaishakh Sud-5)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-05-20",
+      "name": "Buddha Purnima (Vaishakh Sud-15)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-06-08",
+      "name": "Guru Arjundev's Martyrdom Day",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-06-11",
+      "name": "Shavuoth (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-06-15",
+      "name": "9th Muharram",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Rathayatra (Ashadhi Bij) (Ashadh Sud-2)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-07-13",
+      "name": "Gatha Gahamber (Gatha-III) (Parsi Kadmi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-07-15",
+      "name": "Parsi New Year Day Eve (Gatha-V) (Parsi Kadmi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-07-16",
+      "name": "Parsi New Year Day (Parsi Kadmi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-07-21",
+      "name": "Khordad Sal (Parsi Kadmi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-02",
+      "name": "Shahadat-e-Imam Hasan",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-09",
+      "name": "International Day of the World's Indigenous Peoples",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-12",
+      "name": "Gatha Gahamber (Gatha-III) (Parsi Shahenshahi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-12",
+      "name": "Tisha-be-Av (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-20",
+      "name": "Khordad Sal (Parsi Shahenshahi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-08-20",
+      "name": "Id-e-Maulud",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two). Date may change with moon sighting (GAD notification note)."
+    },
+    {
+      "date": "2027-08-26",
+      "name": "Nand Utsav (Shravan Vad-9)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-09-01",
+      "name": "Mahavir Swami Janma Vachan (Chaturthi Paksha)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Ganesh Chaturthi (Bhadarva Sud-4)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Rosh Hashanah (1st Day) (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-10-11",
+      "name": "Yom Kippur (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-10-16",
+      "name": "Succoth (Yahudi)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-10-27",
+      "name": "Dhan Teras (Aaso Vad-13)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-10-28",
+      "name": "Kali Chaudas (Aaso Vad-14)",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-12-09",
+      "name": "Shrimad Bhagwad Gita Jayanti",
+      "type": "optional",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday (employees may take any two)."
+    },
+    {
+      "date": "2027-01-24",
+      "name": "Shab-e-Barat",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-03-21",
+      "name": "Jamshedi Navroz",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-05-02",
+      "name": "Maha Prabhuji's Praktyotsava",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-05-22",
+      "name": "Zarthost-no-Disho (Parsi Shahenshahi)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a 4th Saturday."
+    },
+    {
+      "date": "2027-08-14",
+      "name": "Parsi New Year Day Eve (Gatha-V)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a 2nd Saturday."
+    },
+    {
+      "date": "2027-08-28",
+      "name": "Shravan Vad-11 (Paryushan 1st Day) (Chaturthi Paksha)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a 4th Saturday."
+    },
+    {
+      "date": "2027-08-29",
+      "name": "Shravan Vad-12 (Paryushan 1st Day) (Chaturthi Paksha)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-09-05",
+      "name": "Samvatsari (Panchami Paksha)",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-09-12",
+      "name": "Onam",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-10-10",
+      "name": "Eve of Kippur",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-11-14",
+      "name": "Dev Diwali",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-12-26",
+      "name": "Boxing Day",
+      "type": "festival",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Gujarat optional holiday named in the GAD notification but not declared because it falls on a Sunday."
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Maha Shivratri (Maha Vad-13)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Ramjan-Eid (Eid-Ul-Fitra) (1st Shawaal)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-03-23",
+      "name": "Holi 2nd Day – Dhuleti",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-04-01",
+      "name": "Annual closing of accounts",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Banks, Pay & Accounts Office and Treasury/Sub-Treasury only."
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Dr. Baba Saheb Ambedkar Jayanti",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Date as corrected by GAD notification GS/35/2026 (16 Nov 2026); the original list misprinted it as 14 April 2026."
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Shree Ram Navmi",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Mahavir Janma Kalyanak",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Bakri-Eid (Eid-Ul-Adha)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-06-16",
+      "name": "Muharram (Ashoora)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-08-25",
+      "name": "Janmashtami (Shravan Vad-8)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Samvatsari (Chaturthi Paksha)",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi Jayanti",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    },
+    {
+      "date": "2027-10-30",
+      "name": "Vikram Samvat New Year Day",
+      "type": "bank",
+      "region": "IN-GJ",
+      "source": "gad-gj-2027",
+      "verified": true,
+      "description": "Bank holiday in Gujarat (Negotiable Instruments Act)."
+    }
+  ]
+}

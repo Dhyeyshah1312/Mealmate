@@ -1,0 +1,468 @@
+{
+  "year": 2027,
+  "sources": [
+    {
+      "code": "dopt-2027",
+      "title": "Holidays to be observed in Central Government Offices during the year 2027",
+      "publisher": "Department of Personnel & Training (DoPT), Government of India",
+      "reference": "F.No.12/2/2023-JCA",
+      "issued_on": "2026-07-16",
+      "url": "https://master-dopt.digifootprint.gov.in/static/uploads/2026/08/2ffd159748162a48c025f7e6ca5807d5.pdf",
+      "official": true,
+      "retrieved_on": "2026-12-03",
+      "notes": "OM date '16' is handwritten; DoPT website metadata gives 17 July 2026. Served by dopt.gov.in (post 22308)."
+    }
+  ],
+  "coverage": [
+    {
+      "region": "IN",
+      "types": ["national", "central_gazetted"],
+      "source": "dopt-2027",
+      "verified": true,
+      "complete": true,
+      "notes": "Compulsory holidays from the DoPT OM."
+    },
+    {
+      "region": "IN",
+      "types": ["optional"],
+      "source": "dopt-2027",
+      "verified": true,
+      "complete": false,
+      "notes": "The 3 optional holidays chosen locally for Ahmedabad are not included. Holi, Ram Navami and Janmashtami are the ones chosen for Delhi offices."
+    }
+  ],
+  "holidays": [
+    {
+      "date": "2027-01-26",
+      "name": "Republic Day",
+      "type": "national",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-03-10",
+      "name": "Id-ul-Fitr",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Date depends on moon sighting and may change (DoPT OM para 5)."
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Mahavir Jayanti",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-05-17",
+      "name": "Id-ul-Zuha (Bakrid)",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Date depends on moon sighting and may change (DoPT OM para 5)."
+    },
+    {
+      "date": "2027-05-20",
+      "name": "Buddha Purnima",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-06-16",
+      "name": "Muharram",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Date depends on moon sighting and may change (DoPT OM para 5)."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Independence Day",
+      "type": "national",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Milad-un-Nabi or Id-e-Milad (Prophet Mohammad's Birthday)",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Date depends on moon sighting and may change (DoPT OM para 5)."
+    },
+    {
+      "date": "2027-10-02",
+      "name": "Mahatma Gandhi's Birthday",
+      "type": "national",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-10-09",
+      "name": "Dussehra (Vijaya Dashmi)",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-10-29",
+      "name": "Diwali (Deepavali)",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "May be observed on Naraka Chaturdasi in States that do so (DoPT OM para 6)."
+    },
+    {
+      "date": "2027-11-14",
+      "name": "Guru Nanak's Birthday",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Christmas Day",
+      "type": "central_gazetted",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027"
+    },
+    {
+      "date": "2027-03-23",
+      "name": "Holi",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "One of the 12 optional central holidays. Delhi/New Delhi offices observe it; offices in other cities follow the 3 chosen by their Central Government Employees Welfare Coordination Committee (not part of this list)."
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Ram Navami",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "One of the 12 optional central holidays. Delhi/New Delhi offices observe it; offices in other cities follow the 3 chosen by their Central Government Employees Welfare Coordination Committee (not part of this list)."
+    },
+    {
+      "date": "2027-08-25",
+      "name": "Janmashtami (Vaishnava)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "One of the 12 optional central holidays. Delhi/New Delhi offices observe it; offices in other cities follow the 3 chosen by their Central Government Employees Welfare Coordination Committee (not part of this list)."
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti / Magha Bihu",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-01-15",
+      "name": "Pongal, Guru Gobind Singh's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-02-11",
+      "name": "Sri Panchami, Basant Panchami",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-02-19",
+      "name": "Shivaji Jayanti",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-02-20",
+      "name": "Guru Ravi Das's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-03-02",
+      "name": "Swami Dayananda Saraswati's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-03-05",
+      "name": "Jamat-Ul-Vida",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Maha Shivratri",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-03-22",
+      "name": "Holika Dahan, Dolyatra",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-03-28",
+      "name": "Easter Sunday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-04-07",
+      "name": "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand / 1st Navratra",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-04-14",
+      "name": "Vaisakhi / Vishu / Meshadi (Tamil New Year's Day)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Vaisakhadi (Bengal) / Bahag Bihu (Assam)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-05-09",
+      "name": "Guru Rabindranath Tagore's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Rath Yatra",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-08-15",
+      "name": "Parsi New Year's Day / Navroz",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-09-04",
+      "name": "Ganesh Chaturthi / Vinayak Chaturthi",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-09-12",
+      "name": "Onam or Thiru Onam Day",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-06",
+      "name": "Dussehra (Saptami)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-07",
+      "name": "Dussehra (Mahashtami)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-08",
+      "name": "Dussehra (Mahanavmi)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-15",
+      "name": "Maharishi Valmiki's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-18",
+      "name": "Karaka Chaturthi (Karwa Chauth)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-28",
+      "name": "Naraka Chaturdasi",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-30",
+      "name": "Govardhan Puja",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-10-31",
+      "name": "Bhai Duj",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-11-04",
+      "name": "Pratihar Shashthi or Surya Shashthi (Chhath Puja)",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-11-24",
+      "name": "Guru Teg Bahadur's Martyrdom Day",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-12-12",
+      "name": "Hazarat Ali's Birthday",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    },
+    {
+      "date": "2027-12-24",
+      "name": "Christmas Eve",
+      "type": "optional",
+      "region": "IN",
+      "verified": true,
+      "source": "dopt-2027",
+      "description": "Restricted holiday for central government employees (any two may be taken)."
+    }
+  ]
+}

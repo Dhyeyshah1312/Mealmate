@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-e2e
+coverage
+playwright-report
+test-results
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# Personal Claude Code settings
+.claude/settings.local.json
