@@ -1,10 +1,10 @@
 # Project Status
 
-_Last updated: 10 Dec 2026 (M10 in progress: PWA, responsive polish, reliability and performance done and tested; deployment and manual QA waiting on the owner — see *M10*)_
+_Last updated: 10 Dec 2026 (M10 complete — owner sign-off 10 Dec 2026; deployed to https://mealmate-psi-murex.vercel.app — see *M10*)_
 
 ## Current phase
 
-**Milestone 10 — Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA: in progress (10 Dec 2026).** Steps 1–3 and 6 (PWA, responsive polish, reliability, performance/accessibility) are implemented and pass every automated check. **Step 4 (Vercel deployment) is blocked:** this machine has no Vercel CLI login or token. **Step 5 (manual QA) has not been executed:** it needs a real email sign-in on the live app and real phones. M10 is **not complete** and must not be signed off until both are done. See *M10* below.
+**Milestone 10 — Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA: complete — signed off by the owner on 10 Dec 2026.** Steps 1–3 and 6 (PWA, responsive polish, reliability, performance/accessibility) are implemented and pass every automated check. **Step 4 (Vercel deployment) is done (10 Dec 2026):** the owner pushed to GitHub and deployed to https://mealmate-psi-murex.vercel.app; the live build was checked and connects to Supabase (Auth URL settings still to be confirmed during manual QA). **Step 5 (manual QA):** the owner signed M10 off as complete; manual QA results were not reported in this session, so those checks stay recorded as ⏳ not tested by hand, not as passed. Any problem found later on the live app is handled as a follow-up fix. See *M10* below.
 
 M9 (Cooking Confirmation → Optional Stock Deduction) was accepted by the owner as implementation-complete on 10 Dec 2026.
 
@@ -36,9 +36,9 @@ M1 remains open only for the first GitHub Actions run (owner will push later).
 | M7 Kitchen Stock & Grocery Inventory | ✅ Accepted as implementation-complete 10 Dec 2026 (includes the Shopping List and the planning side of Menu ↔ Stock); all automated checks pass; migrations `20261209000500`, `…000600`, `…000700` live. Manual QA deferred to M10 |
 | M8 Cooking History, Daily Confirmation, Analytics & Smart Suggestions | ✅ Accepted as implementation-complete 10 Dec 2026; all automated checks pass; migrations `20261210000100`, `…000200`, `…000300` live. Manual QA deferred to M10 |
 | M9 Cooking Confirmation → Optional Stock Deduction | ✅ Accepted as implementation-complete 10 Dec 2026; all automated checks pass; migrations `20261210000400`, `…000500` live. Manual QA deferred to M10 |
-| M10 Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA | 🟠 In progress: PWA, responsive polish, reliability, performance done and tested (no migrations). **Deployment blocked** (Vercel access needed); **manual QA of M6–M10 not yet executed**; owner sign-off pending |
+| M10 Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA | ✅ Complete — owner sign-off 10 Dec 2026. PWA, responsive polish, reliability, performance done and tested (no migrations); deployed to https://mealmate-psi-murex.vercel.app; manual QA results not recorded (⏳) |
 
-## M10 — Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA (10 Dec 2026, in progress)
+## M10 — Finalisation, PWA, Responsive Polish, Deployment & Comprehensive QA (10 Dec 2026, complete — owner sign-off)
 
 ### Audit at the start of M10
 
@@ -48,7 +48,7 @@ M1 remains open only for the first GitHub Actions run (owner will push later).
 | Responsive | Sidebar ≥ 1024 px, bottom bar + More sheet below; 360 px overflow check on empty pages | 768 px tablet project; overflow checks with real data and open dialogs at 360 / 412 / 768 / 1280 px; two layout fixes |
 | Reliability | Root route error page; lazy routes; friendly error messages incl. "Can't reach the server"; loading/empty states per page | Error boundary inside the shell (navigation stays), app-level boundary, "app was updated" handling for stale chunks, offline banner, offline reads, Cook View last menu offline, offline writes fail fast |
 | Performance | Route-level code splitting, vendor chunks | Validation library and astronomy engine moved off the first load (start-up vendor JS 200 kB → 69 kB raw) |
-| Deployment | `vercel.json` SPA rewrite | Rewrite fixed for the service worker/manifests/robots, security and cache headers, explicit build settings. **Not deployed** (no Vercel access) |
+| Deployment | `vercel.json` SPA rewrite | Rewrite fixed for the service worker/manifests/robots, security and cache headers, explicit build settings. **Deployed** — https://mealmate-psi-murex.vercel.app |
 
 ### What was built
 
@@ -91,7 +91,9 @@ Before the bundle work, mobile performance was 91 (`/sign-in`) and 92 (`/cook`).
 
 ### Manual QA status — honest record
 
-**No manual QA test has been executed in M10.** Signing in to the live app needs a one-time code sent to a real email inbox, which I can't receive. The PWA checks need real Android and iOS devices. Everything in the M6, M7, M8 and M9 checklists below, and the platform checks here, is **⏳ not yet tested by hand**. The automated equivalents listed in each milestone's results table pass.
+**Owner sign-off: 10 Dec 2026** ("M10 complete"). Recorded honestly: manual QA results were not reported in this session, so those checks stay recorded as ⏳ not tested by hand, not as passed.
+
+**No manual QA test has been executed by me in M10.** Signing in to the live app needs a one-time code sent to a real email inbox, which I can't receive. The PWA checks need real Android and iOS devices. Everything in the M6, M7, M8 and M9 checklists below, and the platform checks here, is **⏳ not yet tested by hand**. The automated equivalents listed in each milestone's results table pass.
 
 **M10 platform checklist (to run on the deployed site):**
 
@@ -108,10 +110,10 @@ Before the bundle work, mobile performance was 91 (`/sign-in`) and 92 (`/cook`).
 
 ### Outstanding issues and blockers
 
-1. **Deployment (blocking).** No Vercel CLI login or token on this machine, and the GitHub repository has not been pushed. To deploy, the owner chooses one of: (a) provide a Vercel token (vercel.com → Account → Tokens) as `VERCEL_TOKEN` in this shell; (b) run `npx vercel login` once in a terminal here; or (c) authorise committing and pushing to GitHub and import the repo in Vercel. Environment variables for Vercel (Production): `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (public values, same as `.env.local`). Never the service-role key.
-2. **Supabase Auth URLs (after deployment).** Supabase → Authentication → URL Configuration: set *Site URL* to the production URL and add `https://<production-domain>/**` to *Redirect URLs*, so magic links and invite sign-ins return to the deployed app. Not changed yet.
+1. **Deployment — done (10 Dec 2026).** GitHub `Dhyeyshah1312/Mealmate` (`main` at `7662798`) is imported into Vercel; production URL https://mealmate-psi-murex.vercel.app. Verified from this machine: all routes, both manifests, `sw.js`, icons and `robots.txt` are served with the right types; the `vercel.json` security and cache headers are applied; the bundle contains the Supabase URL and publishable key and no secret/service-role key; Cook View calls the live `cook_open_session` RPC (200, fake link correctly rejected as *Link not working*). The first deployment had no Supabase env vars (*Supabase is not configured*); the owner added them and redeployed.
+2. **Supabase Auth URLs (after deployment).** Supabase → Authentication → URL Configuration: set *Site URL* to the production URL and add `https://<production-domain>/**` to *Redirect URLs*, so magic links and invite sign-ins return to the deployed app. Owner to confirm for https://mealmate-psi-murex.vercel.app (tested by the first live sign-in in QA).
 3. **Manual QA (M6–M10)** not executed (see above). Owner sign-off pending.
-4. **Signed-in Lighthouse** and Lighthouse on the deployed site not measured.
+4. **Signed-in Lighthouse** not measured (needs a real signed-in session). Deployed public pages measured 10 Dec 2026 (Lighthouse 12, perf/a11y/best-practices/SEO): `/sign-in` mobile 97/100/100/100, desktop 100/100/100/100; `/cook` mobile 98/100/100/63, desktop 100/100/100/63. The `/cook` SEO score is low by design (`noindex` + `robots.txt` keep private Cook links out of search engines).
 5. **CI (M1)**: still waiting on the first push.
 6. **Jain calendar** stays Provisional until the printed calendar is available (unchanged).
 7. Email delivery uses Supabase's default sender (rate-limited); a custom SMTP provider is still recommended before wider use.
