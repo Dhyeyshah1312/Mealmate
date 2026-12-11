@@ -1,4 +1,4 @@
-import { useState, type DragEvent } from 'react';
+import { useState, type DragEvent, type MouseEvent } from 'react';
 import {
   Bike,
   CircleSlash,
@@ -6,6 +6,7 @@ import {
   GripVertical,
   Moon,
   Plus,
+  Trash2,
   TreePalm,
   type LucideIcon,
 } from 'lucide-react';
@@ -76,6 +77,7 @@ export function WeekBoard({
   index,
   canPlan,
   onOpen,
+  onClear,
   onCopy,
   onDropDay,
 }: {
@@ -86,6 +88,7 @@ export function WeekBoard({
   index: DishIndex;
   canPlan: boolean;
   onOpen: (date: IsoDate, slot: MealSlot) => void;
+  onClear: (planId: string, slot: MealSlot) => void;
   onCopy: (date: IsoDate) => void;
   /** Drag-and-drop shortcut: opens the (validated) copy flow with this target preset. */
   onDropDay: (from: IsoDate, to: IsoDate) => void;
@@ -109,6 +112,7 @@ export function WeekBoard({
           drag={drag}
           setDrag={setDrag}
           onOpen={(slot) => onOpen(date, slot)}
+          onClear={onClear}
           onCopy={() => onCopy(date)}
           onDropDay={onDropDay}
         />
@@ -128,6 +132,7 @@ function DayCard({
   drag,
   setDrag,
   onOpen,
+  onClear,
   onCopy,
   onDropDay,
 }: {
@@ -141,6 +146,7 @@ function DayCard({
   drag: DragState;
   setDrag: (next: DragState) => void;
   onOpen: (slot: MealSlot) => void;
+  onClear: (planId: string, slot: MealSlot) => void;
   onCopy: () => void;
   onDropDay: (from: IsoDate, to: IsoDate) => void;
 }) {
@@ -228,7 +234,9 @@ function DayCard({
               plan={plans.get(`${date}/${slot}`) ?? null}
               holiday={holiday}
               index={index}
+              canPlan={canPlan}
               onClick={() => onOpen(slot)}
+              onClear={onClear}
             />
           ))}
         </div>
@@ -269,14 +277,18 @@ function SlotCard({
   plan,
   holiday,
   index,
+  canPlan,
   onClick,
+  onClear,
 }: {
   slot: MealSlot;
   date: IsoDate;
   plan: MealPlan | null;
   holiday: boolean;
   index: DishIndex;
+  canPlan: boolean;
   onClick: () => void;
+  onClear: (planId: string, slot: MealSlot) => void;
 }) {
   const summary = plan?.items.length ? summariseItems(plan.items, index.nameOf) : null;
   const statusText = plan
@@ -348,74 +360,140 @@ function SlotCard({
     const tile = STATUS_TILE[plan.status];
     const Icon = tile?.icon;
     return (
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label={label}
-        className="group flex min-h-[7.5rem] w-full flex-col justify-between gap-3 rounded-2xl bg-cream-100 p-3 text-left ring-1 ring-cream-300/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] active:scale-[0.98]"
-      >
-        <span className="flex items-center justify-between gap-2">
-          <SlotLabel slot={slot} />
-          {Icon && (
-            <span
-              className={cn('grid size-8 place-items-center rounded-full', tile.tone)}
-              aria-hidden
-            >
-              <Icon className="size-4" />
-            </span>
-          )}
-        </span>
-        <span>
-          <span className="block text-sm font-semibold text-ink">{statusText}</span>
-          {meta}
-        </span>
-      </button>
+      <div className="group relative flex min-h-[7.5rem] w-full flex-col justify-between gap-3 rounded-2xl bg-cream-100 p-3 text-left ring-1 ring-cream-300/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={label}
+          className="flex flex-1 flex-col justify-between gap-3 active:scale-[0.98]"
+        >
+          <span className="flex items-center justify-between gap-2">
+            <SlotLabel slot={slot} />
+            {Icon && (
+              <span
+                className={cn('grid size-8 place-items-center rounded-full', tile.tone)}
+                aria-hidden
+              >
+                <Icon className="size-4" />
+              </span>
+            )}
+          </span>
+          <span>
+            <span className="block text-sm font-semibold text-ink">{statusText}</span>
+            {meta}
+          </span>
+        </button>
+        {canPlan && (
+          <ClearSlotButton planId={plan.id} slot={slot} onClear={onClear} />
+        )}
+      </div>
     );
   }
 
   // A planned meal: photo-led card.
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={label}
+    <div
       className={cn(
         'group relative flex w-full flex-col overflow-hidden rounded-2xl bg-white text-left ring-1 transition-all duration-300',
-        'hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] active:scale-[0.98]',
+        'hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]',
         isDraft ? 'ring-2 ring-amber-700/45' : 'ring-ink-900/[0.06]',
       )}
     >
-      <span className="relative block">
-        <FoodImage
-          mediaKey={mealPhoto(plan.items, index)}
-          label={mealLabel(plan.items, index)}
-          zoom
-          sizes="(min-width: 1280px) 150px, (min-width: 768px) 200px, 50vw"
-          className="aspect-[4/3] w-full"
-        />
-        <span
-          className="absolute inset-0 bg-gradient-to-b from-ink-950/35 via-transparent to-transparent"
-          aria-hidden
-        />
-        <span className="absolute top-2 left-2">
-          <SlotLabel slot={slot} onPhoto />
-        </span>
-        {isDraft && (
-          <m.span
-            className="absolute top-2 right-2 size-2.5 rounded-full bg-amber-50 ring-2 ring-amber-700"
-            animate={{ scale: [1, 1.25, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        className="flex w-full flex-col active:scale-[0.98]"
+      >
+        <span className="relative block w-full">
+          <FoodImage
+            mediaKey={mealPhoto(plan.items, index)}
+            label={mealLabel(plan.items, index)}
+            zoom
+            sizes="(min-width: 1280px) 150px, (min-width: 768px) 200px, 50vw"
+            className="aspect-[4/3] w-full"
+          />
+          <span
+            className="absolute inset-0 bg-gradient-to-b from-ink-950/35 via-transparent to-transparent"
             aria-hidden
           />
-        )}
-      </span>
-      <span className="block p-2.5">
-        <span className="line-clamp-3 block text-[13px] leading-snug font-semibold text-ink">
-          {summary}
+          <span className="absolute top-2 left-2">
+            <SlotLabel slot={slot} onPhoto />
+          </span>
+          {isDraft && (
+            <m.span
+              className="absolute top-2 right-2 size-2.5 rounded-full bg-amber-50 ring-2 ring-amber-700"
+              animate={{ scale: [1, 1.25, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              aria-hidden
+            />
+          )}
         </span>
-        {statusText && <span className="mt-0.5 block text-xs text-ink-muted">{statusText}</span>}
-        {meta}
+        <span className="block p-2.5">
+          <span className="line-clamp-3 block text-[13px] leading-snug font-semibold text-ink">
+            {summary}
+          </span>
+          {statusText && <span className="mt-0.5 block text-xs text-ink-muted">{statusText}</span>}
+          {meta}
+        </span>
+      </button>
+      {canPlan && (
+        <ClearSlotButton planId={plan.id} slot={slot} onClear={onClear} />
+      )}
+    </div>
+  );
+}
+
+function ClearSlotButton({
+  planId,
+  slot,
+  onClear,
+}: {
+  planId: string;
+  slot: MealSlot;
+  onClear: (planId: string, slot: MealSlot) => void;
+}) {
+  const [confirming, setConfirming] = useState(false);
+
+  if (confirming) {
+    return (
+      <span className="flex items-center justify-end gap-1 px-2 pb-1.5">
+        <span className="mr-auto text-[11px] font-medium text-danger-700">Clear?</span>
+        <button
+          type="button"
+          className="rounded-lg bg-danger-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-danger-700"
+          onClick={(e: MouseEvent) => {
+            e.stopPropagation();
+            onClear(planId, slot);
+          }}
+        >
+          Yes
+        </button>
+        <button
+          type="button"
+          className="rounded-lg bg-cream-200 px-2.5 py-1 text-[11px] font-semibold text-ink hover:bg-cream-300"
+          onClick={(e: MouseEvent) => {
+            e.stopPropagation();
+            setConfirming(false);
+          }}
+        >
+          No
+        </button>
       </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={`Clear ${SLOT_LABEL[slot].toLowerCase()}`}
+      onClick={(e: MouseEvent) => {
+        e.stopPropagation();
+        setConfirming(true);
+      }}
+      className="absolute top-2 right-2 z-10 grid size-7 place-items-center rounded-full bg-ink-900/60 text-white opacity-0 backdrop-blur-sm transition-opacity hover:bg-danger-600 group-hover:opacity-100"
+    >
+      <Trash2 className="size-3.5" aria-hidden />
     </button>
   );
 }

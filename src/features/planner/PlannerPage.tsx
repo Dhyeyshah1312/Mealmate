@@ -11,11 +11,12 @@ import {
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Alert, Button, Skeleton, useToast } from '@/components/ui';
 import { SECTIONS } from '@/app/navigation';
-import { isCookHoliday } from '@/domain/meals';
+import { isCookHoliday, SLOT_LABEL } from '@/domain/meals';
 import { useCurrentHousehold } from '@/features/household/household-context';
 import { useCatalogue } from '@/features/inventory/hooks';
 import { IngredientCheckSheet } from '@/features/stock/IngredientCheckSheet';
 import { approvePlans, SKIP_TEXT } from '@/features/suggestions/api';
+import type { MealSlot } from '@/domain/meals';
 import { heroImage } from '@/lib/media/resolve';
 import {
   addDays,
@@ -27,7 +28,7 @@ import {
   type IsoDate,
 } from '@/lib/dates';
 import { toUserMessage } from '@/lib/errors';
-import type { MealPlan } from './api';
+import { clearMealPlan, type MealPlan } from './api';
 import { CopySheet, type CopyRequest } from './CopySheet';
 import { useCanPlan, useDishIndex, useInvalidatePlanner, usePlans } from './hooks';
 import { MealEditorSheet, type MealTarget } from './MealEditorSheet';
@@ -76,6 +77,16 @@ export default function PlannerPage() {
       toast.show({ title: toUserMessage(e), tone: 'error' });
     } finally {
       setApproving(false);
+    }
+  }
+
+  async function handleClear(planId: string, slot: MealSlot) {
+    try {
+      await clearMealPlan(planId);
+      await invalidate();
+      toast.show({ title: `${SLOT_LABEL[slot]} cleared`, tone: 'success' });
+    } catch (e) {
+      toast.show({ title: toUserMessage(e), tone: 'error' });
     }
   }
 
@@ -207,6 +218,7 @@ export default function PlannerPage() {
             onOpen={(date, slot) =>
               setEditing({ date, slot, plan: byKey.get(`${date}/${slot}`) ?? null })
             }
+            onClear={(planId, slot) => void handleClear(planId, slot)}
             onCopy={(date) => setCopying({ mode: 'day', from: date })}
             onDropDay={(from, to) => setCopying({ mode: 'day', from, to })}
           />
