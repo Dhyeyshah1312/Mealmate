@@ -23,6 +23,29 @@ export function mealPhoto(items: PlanItem[], index: DishIndex): MediaKey | null 
   return custom?.custom_name ? dishImage({ name: custom.custom_name }) : null;
 }
 
+/**
+ * All distinct photos for a meal's items, in order: primary first, then remaining dishes.
+ * Deduplicates by media key so the same photo doesn't appear twice.
+ */
+export function mealPhotos(
+  items: PlanItem[],
+  index: DishIndex,
+): { key: MediaKey; label: string }[] {
+  const seen = new Set<MediaKey>();
+  const result: { key: MediaKey; label: string }[] = [];
+  const sorted = [...items].sort((a, b) =>
+    a.role === 'primary' ? -1 : b.role === 'primary' ? 1 : 0,
+  );
+  for (const item of sorted) {
+    const key = dishPhoto(item.dish_id, index);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const label = (item.dish_id ? index.nameOf(item.dish_id) : item.custom_name) ?? '';
+    result.push({ key, label });
+  }
+  return result;
+}
+
 /** Name used for the monogram fallback. */
 export function mealLabel(items: PlanItem[], index: DishIndex): string {
   const lead = items.find((i) => i.role === 'primary') ?? items[0];

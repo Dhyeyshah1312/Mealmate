@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { m } from 'motion/react';
 import { FoodImage } from '@/components/media/FoodImage';
+import type { MediaKey } from '@/lib/media/manifest';
 import { Badge } from '@/components/ui';
 import {
   SLOT_LABEL,
@@ -25,7 +26,7 @@ import { formatLongDate, weekdayOf, type IsoDate } from '@/lib/dates';
 import { SPRING } from '@/lib/motion/spring';
 import type { MealPlan } from './api';
 import type { DishIndex } from './hooks';
-import { mealLabel, mealPhoto } from './media';
+import { mealLabel, mealPhoto, mealPhotos } from './media';
 
 const SLOTS: MealSlot[] = ['lunch', 'dinner'];
 
@@ -391,6 +392,7 @@ function SlotCard({
   }
 
   // A planned meal: photo-led card.
+  const photos = mealPhotos(plan.items, index);
   return (
     <div
       className={cn(
@@ -406,13 +408,17 @@ function SlotCard({
         className="flex w-full flex-col active:scale-[0.98]"
       >
         <span className="relative block w-full">
-          <FoodImage
-            mediaKey={mealPhoto(plan.items, index)}
-            label={mealLabel(plan.items, index)}
-            zoom
-            sizes="(min-width: 1280px) 150px, (min-width: 768px) 200px, 50vw"
-            className="aspect-[4/3] w-full"
-          />
+          {photos.length > 1 ? (
+            <MealPhotoGrid photos={photos} />
+          ) : (
+            <FoodImage
+              mediaKey={mealPhoto(plan.items, index)}
+              label={mealLabel(plan.items, index)}
+              zoom
+              sizes="(min-width: 1280px) 150px, (min-width: 768px) 200px, 50vw"
+              className="aspect-[4/3] w-full"
+            />
+          )}
           <span
             className="absolute inset-0 bg-gradient-to-b from-ink-950/35 via-transparent to-transparent"
             aria-hidden
@@ -441,6 +447,36 @@ function SlotCard({
         <ClearSlotButton planId={plan.id} slot={slot} onClear={onClear} />
       )}
     </div>
+  );
+}
+
+function MealPhotoGrid({ photos }: { photos: { key: MediaKey; label: string }[] }) {
+  const show = photos.slice(0, 4);
+  const count = show.length;
+  return (
+    <span
+      className={cn(
+        'grid aspect-[4/3] w-full',
+        count === 2 && 'grid-cols-2',
+        count === 3 && 'grid-cols-2 grid-rows-2',
+        count >= 4 && 'grid-cols-2 grid-rows-2',
+      )}
+    >
+      {show.map((p, i) => (
+        <FoodImage
+          key={p.key}
+          mediaKey={p.key}
+          label={p.label}
+          sizes="(min-width: 1280px) 80px, (min-width: 768px) 100px, 25vw"
+          className={cn(
+            'w-full',
+            count === 2 && 'h-full',
+            count === 3 && i === 0 && 'row-span-2 h-full',
+            count === 3 && i > 0 && 'h-full',
+          )}
+        />
+      ))}
+    </span>
   );
 }
 
