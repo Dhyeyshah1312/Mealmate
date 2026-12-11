@@ -1,90 +1,54 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
-import { ArrowLeft, Mail } from 'lucide-react';
-import { Alert, Button, Card, Field, TextInput } from '@/components/ui';
+import { ChefHat, User } from 'lucide-react';
+import { Alert, Card } from '@/components/ui';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { toUserMessage } from '@/lib/errors';
 import { requireSupabase } from '@/lib/supabase';
 import { useAuth } from './auth-context';
 import { safeNextPath } from './redirect';
 
-// Plain checks (no zod) keep the sign-in page light. The server validates again.
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const CODE = /^\d{6,10}$/;
-const RESEND_SECONDS = 60;
+const PROFILES = [
+  { name: 'Dhyey', email: 'dhyey@mealmate.app', role: 'member' as const },
+  { name: 'Prasham', email: 'prasham@mealmate.app', role: 'member' as const },
+  { name: 'Smit', email: 'smit@mealmate.app', role: 'member' as const },
+  { name: 'Harsh', email: 'harsh@mealmate.app', role: 'member' as const },
+  { name: 'Hitesh Bhai', email: 'hitesh@mealmate.app', role: 'cook' as const },
+];
+
+const PASSWORD = 'mealmate2026';
 
 export default function SignInPage() {
   const { state } = useAuth();
   const [params] = useSearchParams();
   const next = safeNextPath(params.get('next'));
-
-  const [step, setStep] = useState<'email' | 'code'>('email');
-  const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
-  const [fieldError, setFieldError] = useState<string>();
   const [error, setError] = useState<string>();
-  const [busy, setBusy] = useState(false);
-  const [cooldown, setCooldown] = useState(0);
-
-  useEffect(() => {
-    if (cooldown <= 0) return;
-    const timer = window.setTimeout(() => setCooldown((s) => s - 1), 1000);
-    return () => window.clearTimeout(timer);
-  }, [cooldown]);
+  const [busy, setBusy] = useState<string | null>(null);
 
   if (state.status === 'signed-in') return <Navigate to={next} replace />;
 
-  async function sendCode(event?: FormEvent) {
-    event?.preventDefault();
-    const address = email.trim();
-    if (!EMAIL.test(address)) {
-      setFieldError('Enter a valid email address');
-      return;
-    }
-    setFieldError(undefined);
+  async function signIn(profile: (typeof PROFILES)[number]) {
     setError(undefined);
-    setBusy(true);
+    setBusy(profile.name);
     try {
-      const { error: otpError } = await requireSupabase().auth.signInWithOtp({
-        email: address,
-        options: {
-          shouldCreateUser: true,
-          emailRedirectTo: `${window.location.origin}${next}`,
-        },
+      const sb = requireSupabase();
+      const { error: signInError } = await sb.auth.signInWithPassword({
+        email: profile.email,
+        password: PASSWORD,
       });
-      if (otpError) throw otpError;
-      setEmail(address);
-      setStep('code');
-      setCooldown(RESEND_SECONDS);
+      if (signInError?.message?.includes('Invalid login credentials')) {
+        const { error: signUpError } = await sb.auth.signUp({
+          email: profile.email,
+          password: PASSWORD,
+          options: { data: { display_name: profile.name } },
+        });
+        if (signUpError) throw signUpError;
+      } else if (signInError) {
+        throw signInError;
+      }
     } catch (e) {
       setError(toUserMessage(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function verifyCode(event: FormEvent) {
-    event.preventDefault();
-    const token = code.trim();
-    if (!CODE.test(token)) {
-      setFieldError('Enter the code from the email');
-      return;
-    }
-    setFieldError(undefined);
-    setError(undefined);
-    setBusy(true);
-    try {
-      const { error: verifyError } = await requireSupabase().auth.verifyOtp({
-        email,
-        token,
-        type: 'email',
-      });
-      if (verifyError) throw verifyError;
-      // AuthProvider picks up the new session and this page redirects.
-    } catch (e) {
-      setError(toUserMessage(e));
-    } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -101,89 +65,39 @@ export default function SignInPage() {
       </div>
 
       <Card className="p-6 sm:p-7">
-        {step === 'email' ? (
-          <form onSubmit={sendCode} noValidate className="space-y-4">
-            <div>
-              <h2 className="text-2xl font-extrabold">Sign in</h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                We'll email you a sign-in link and code. No password needed.
-              </p>
-            </div>
-            <Field label="Email address" error={fieldError}>
-              {(props) => (
-                <TextInput
-                  {...props}
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  autoFocus
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                />
-              )}
-            </Field>
-            {error && <Alert>{error}</Alert>}
-            <Button
-              type="submit"
-              size="lg"
-              className="w-full"
-              loading={busy}
-              icon={<Mail className="size-4" aria-hidden />}
+        <div className="mb-5">
+          <h2 className="text-2xl font-extrabold">Who&rsquo;s here?</h2>
+          <p className="mt-1 text-sm text-ink-muted">Pick your profile to continue.</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {PROFILES.map((profile) => (
+            <button
+              key={profile.name}
+              disabled={busy !== null}
+              onClick={() => signIn(profile)}
+              className="flex flex-col items-center gap-2 rounded-2xl border border-cream-200 bg-cream-50 p-4 transition-all hover:border-brand-500 hover:bg-brand-50 disabled:opacity-50"
             >
-              Email me a sign-in code
-            </Button>
-          </form>
-        ) : (
-          <form onSubmit={verifyCode} noValidate className="space-y-4">
-            <div>
-              <h2 className="text-2xl font-extrabold">Check your email</h2>
-              <p className="mt-1 text-sm text-ink-muted">
-                We sent a message to <strong className="text-ink">{email}</strong>. Tap the link in
-                it, or enter the code below.
-              </p>
-            </div>
-            <Field label="Sign-in code" error={fieldError}>
-              {(props) => (
-                <TextInput
-                  {...props}
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  autoFocus
-                  maxLength={10}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-                  className="h-14 text-center font-display text-2xl font-bold tracking-[0.4em]"
-                />
+              <span className="grid size-12 place-items-center rounded-full bg-ink text-cream-50">
+                {profile.role === 'cook' ? (
+                  <ChefHat className="size-5" />
+                ) : (
+                  <User className="size-5" />
+                )}
+              </span>
+              <span className="text-sm font-semibold">{profile.name}</span>
+              {profile.role === 'cook' && (
+                <span className="text-[11px] text-ink-muted">Cook</span>
               )}
-            </Field>
-            {error && <Alert>{error}</Alert>}
-            <Button type="submit" size="lg" className="w-full" loading={busy}>
-              Sign in
-            </Button>
-            <div className="flex items-center justify-between text-sm">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 text-ink-muted hover:text-ink"
-                onClick={() => {
-                  setStep('email');
-                  setCode('');
-                  setError(undefined);
-                  setFieldError(undefined);
-                }}
-              >
-                <ArrowLeft className="size-4" aria-hidden /> Different email
-              </button>
-              <button
-                type="button"
-                className="font-medium text-brand-700 disabled:text-ink-subtle"
-                disabled={cooldown > 0 || busy}
-                onClick={() => sendCode()}
-              >
-                {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
-              </button>
-            </div>
-          </form>
+              {busy === profile.name && (
+                <span className="text-[11px] text-brand-600">Signing in…</span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {error && (
+          <Alert className="mt-4">{error}</Alert>
         )}
       </Card>
       <p className="mt-6 text-center text-xs text-ink-subtle">
