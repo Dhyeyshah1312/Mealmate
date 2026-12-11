@@ -14,3 +14,10 @@ test-results
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Original photos (processed copies live in public/media)
+/photos/**/*.jpg
+/photos/**/*.jpeg
+/photos/**/*.png
+/photos/**/*.webp
+/photos/**/*.avif

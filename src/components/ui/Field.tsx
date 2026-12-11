@@ -9,8 +9,9 @@ import {
 import { cn } from '@/lib/cn';
 
 const control =
-  'block w-full rounded-xl border border-cream-300 bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-subtle ' +
-  'transition-colors focus:border-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-200 ' +
+  'block w-full rounded-2xl border border-cream-300 bg-white px-4 text-[15px] text-ink placeholder:text-ink-subtle ' +
+  'shadow-[inset_0_1px_2px_rgb(33_27_39/0.04)] transition-[border-color,box-shadow] duration-200 ' +
+  'hover:border-ink-200 focus:border-ink-900 focus:outline-none focus:ring-4 focus:ring-lime-300/60 ' +
   'disabled:bg-cream-100 disabled:text-ink-muted aria-[invalid=true]:border-danger-500';
 
 /** Label + control + hint/error, wired up for accessibility. */
@@ -37,7 +38,7 @@ export function Field({
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ');
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={id} className="block text-sm font-medium text-ink">
+      <label htmlFor={id} className="block text-sm font-semibold text-ink">
         {label}
       </label>
       {children({
@@ -61,13 +62,13 @@ export function Field({
 
 export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
   function TextInput({ className, ...rest }, ref) {
-    return <input ref={ref} className={cn(control, 'h-11', className)} {...rest} />;
+    return <input ref={ref} className={cn(control, 'h-12', className)} {...rest} />;
   },
 );
 
 export const SelectInput = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
   function SelectInput({ className, ...rest }, ref) {
-    return <select ref={ref} className={cn(control, 'h-11 pr-8', className)} {...rest} />;
+    return <select ref={ref} className={cn(control, 'h-12 pr-9', className)} {...rest} />;
   },
 );
 

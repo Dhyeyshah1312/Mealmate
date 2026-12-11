@@ -92,7 +92,7 @@ export function InstallHint({ className }: { className?: string }) {
       className={`flex items-start gap-3 rounded-2xl border border-cream-300 bg-white p-4 text-sm ${className ?? ''}`}
       data-testid="install-hint"
     >
-      <Smartphone className="mt-0.5 size-5 shrink-0 text-sage-600" aria-hidden />
+      <Smartphone className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden />
       <div className="min-w-0 flex-1 space-y-2">
         <p className="font-medium">Add MealMate to your home screen</p>
         {state === 'prompt' ? (

@@ -13,7 +13,9 @@ import {
   TextInput,
   useToast,
 } from '@/components/ui';
+import { FoodImage } from '@/components/media/FoodImage';
 import { useCurrentHousehold } from '@/features/household/household-context';
+import { dishImage } from '@/lib/media/resolve';
 import { plannerKeys } from '@/features/planner/api';
 import { DishIngredients } from '@/features/stock/DishIngredients';
 import { toUserMessage } from '@/lib/errors';
@@ -53,6 +55,18 @@ export function DishSheet({
   const title = !target?.dish ? 'Add dish' : canEdit ? 'Edit dish' : target.dish.name;
   return (
     <Sheet open={target !== null} onClose={onClose} title={title}>
+      {target?.dish && (
+        <FoodImage
+          mediaKey={dishImage({
+            name: target.dish.name,
+            categorySlug: catalogue.categories.find((c) => c.id === target.dish!.category_id)?.slug,
+            categoryRole: catalogue.categories.find((c) => c.id === target.dish!.category_id)?.role,
+          })}
+          label={target.dish.name}
+          sizes="(min-width: 640px) 512px, 100vw"
+          className="mb-5 aspect-[21/9] w-full rounded-[1.4rem]"
+        />
+      )}
       {target &&
         (canEdit ? (
           <>

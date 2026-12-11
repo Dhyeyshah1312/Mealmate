@@ -80,7 +80,7 @@ function MemberRow({
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
       <span
-        className="grid size-8 shrink-0 place-items-center rounded-full bg-sage-100 text-sm font-semibold text-sage-700"
+        className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700"
         aria-hidden
       >
         {name.charAt(0).toUpperCase()}
@@ -189,7 +189,7 @@ function InvitesSection() {
   return (
     <div className="space-y-3 border-t border-cream-200 pt-4">
       <h3 className="flex items-center gap-2 text-sm font-semibold">
-        <UserPlus className="size-4 text-sage-600" aria-hidden /> Invite someone
+        <UserPlus className="size-4 text-brand-600" aria-hidden /> Invite someone
       </h3>
       {created ? (
         <OneTimeLink

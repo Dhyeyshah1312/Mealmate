@@ -123,7 +123,7 @@ function NewLinkForm({
         <label className="flex items-center gap-3 self-end pb-2 text-sm">
           <input
             type="checkbox"
-            className="size-5 accent-sage-600"
+            className="size-5 accent-brand-600"
             checked={notes}
             onChange={(e) => setNotes(e.target.checked)}
           />

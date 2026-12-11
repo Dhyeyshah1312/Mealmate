@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ClipboardCheck } from 'lucide-react';
+import { FoodImage } from '@/components/media/FoodImage';
 import { Badge, Button, Card, CardBody, CardHeader, useToast } from '@/components/ui';
+import { planPhoto } from '@/features/dashboard/plan-media';
 import {
   lookbackStart,
   OUTCOME_INFO,
@@ -78,96 +80,114 @@ export function ConfirmationCard({ today, className }: { today: IsoDate; classNa
   return (
     <Card className={className}>
       <CardHeader
+        eyebrow="Daily check-in"
         icon={<ClipboardCheck className="size-5" aria-hidden />}
         title="Was it cooked?"
         subtitle="Only confirmed meals count in history, analytics and suggestions."
         action={
-          <Link to="/history" className="text-sm font-medium text-sage-700 hover:text-sage-800">
+          <Link to="/history" className="text-sm font-semibold text-brand-700 hover:text-brand-800">
             History
           </Link>
         }
       />
       <CardBody>
         {loading ? (
-          <p className="text-sm text-ink-subtle">Loading…</p>
+          <div className="space-y-3">
+            <p className="sr-only">Loading…</p>
+            <div className="skeleton h-20" aria-hidden />
+          </div>
         ) : pending.length === 0 ? (
-          <p className="text-sm text-ink-muted" data-testid="confirm-none">
+          <p
+            className="rounded-2xl bg-lime-100 p-4 text-sm font-medium text-lime-800"
+            data-testid="confirm-none"
+          >
             All caught up. Nothing planned in the last {lookback} {lookback === 1 ? 'day' : 'days'}{' '}
             is waiting for confirmation.
           </p>
         ) : (
-          <ul className="divide-y divide-cream-200" data-testid="confirm-pending">
+          <ul className="space-y-3" data-testid="confirm-pending">
             {pending.map((plan) => (
-              <li key={plan.id} className="space-y-2 py-3 first:pt-0 last:pb-0">
-                <p className="text-sm">
-                  <span className="font-medium">
-                    {plan.plan_date === today ? 'Today' : formatShortDate(plan.plan_date)} ·{' '}
-                    {SLOT_LABEL[plan.slot]}
-                  </span>
-                  <span className="text-ink-muted">
-                    {' '}
-                    — {summariseItems(plan.items, index.nameOf)}
-                  </span>
-                  {plan.approval === 'draft' && (
-                    <Badge tone="amber" className="ml-2">
-                      Draft
-                    </Badge>
+              <li
+                key={plan.id}
+                className="flex gap-2.5 rounded-[var(--radius-tile)] bg-cream-100/70 p-2.5 ring-1 ring-cream-300/60 sm:gap-4 sm:p-3"
+              >
+                <FoodImage
+                  mediaKey={planPhoto(plan.items, index)}
+                  label={summariseItems(plan.items, index.nameOf)}
+                  sizes="96px"
+                  className="size-11 shrink-0 rounded-xl text-[8px] sm:size-20 sm:rounded-2xl sm:text-[10px]"
+                />
+                <div className="min-w-0 flex-1 space-y-2.5">
+                  <p className="text-sm">
+                    <span className="font-bold">
+                      {plan.plan_date === today ? 'Today' : formatShortDate(plan.plan_date)} ·{' '}
+                      {SLOT_LABEL[plan.slot]}
+                    </span>
+                    <span className="text-ink-muted">
+                      {' '}
+                      — {summariseItems(plan.items, index.nameOf)}
+                    </span>
+                    {plan.approval === 'draft' && (
+                      <Badge tone="amber" className="ml-2">
+                        Draft
+                      </Badge>
+                    )}
+                  </p>
+                  {canConfirm && (
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      <Button
+                        size="sm"
+                        loading={busy === `${plan.id}|cooked_as_planned`}
+                        disabled={busy !== null}
+                        onClick={() => void quick(plan, 'cooked_as_planned')}
+                        aria-label={`${SLOT_LABEL[plan.slot]} ${plan.plan_date}: cooked as planned`}
+                      >
+                        Cooked as planned
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        disabled={busy !== null}
+                        onClick={() =>
+                          setTarget({
+                            date: plan.plan_date,
+                            slot: plan.slot,
+                            plan,
+                            entry: null,
+                            step: 'partial',
+                          })
+                        }
+                      >
+                        Partially
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        disabled={busy !== null}
+                        onClick={() =>
+                          setTarget({
+                            date: plan.plan_date,
+                            slot: plan.slot,
+                            plan,
+                            entry: null,
+                            step: 'changed',
+                          })
+                        }
+                      >
+                        Menu changed
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        loading={busy === `${plan.id}|not_cooked`}
+                        disabled={busy !== null}
+                        onClick={() => void quick(plan, 'not_cooked')}
+                      >
+                        Didn&rsquo;t cook
+                      </Button>
+                    </div>
                   )}
-                </p>
-                {canConfirm && (
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      size="sm"
-                      loading={busy === `${plan.id}|cooked_as_planned`}
-                      disabled={busy !== null}
-                      onClick={() => void quick(plan, 'cooked_as_planned')}
-                      aria-label={`${SLOT_LABEL[plan.slot]} ${plan.plan_date}: cooked as planned`}
-                    >
-                      Cooked as planned
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      disabled={busy !== null}
-                      onClick={() =>
-                        setTarget({
-                          date: plan.plan_date,
-                          slot: plan.slot,
-                          plan,
-                          entry: null,
-                          step: 'partial',
-                        })
-                      }
-                    >
-                      Partially
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      disabled={busy !== null}
-                      onClick={() =>
-                        setTarget({
-                          date: plan.plan_date,
-                          slot: plan.slot,
-                          plan,
-                          entry: null,
-                          step: 'changed',
-                        })
-                      }
-                    >
-                      Menu changed
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      loading={busy === `${plan.id}|not_cooked`}
-                      disabled={busy !== null}
-                      onClick={() => void quick(plan, 'not_cooked')}
-                    >
-                      Didn&rsquo;t cook
-                    </Button>
-                  </div>
-                )}
+                </div>
               </li>
             ))}
           </ul>

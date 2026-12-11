@@ -9,7 +9,17 @@ import {
   Trash2,
   UtensilsCrossed,
 } from 'lucide-react';
-import { Alert, Badge, Button, Field, SelectInput, TextInput, useToast } from '@/components/ui';
+import { FoodImage } from '@/components/media/FoodImage';
+import {
+  Alert,
+  Badge,
+  Button,
+  Field,
+  SelectInput,
+  Skeleton,
+  TextInput,
+  useToast,
+} from '@/components/ui';
 import {
   ADJUSTMENT_TEXT,
   PARVA_LABEL,
@@ -20,10 +30,11 @@ import {
 import { HOLIDAY_TYPE_INFO, REGION_LABEL } from '@/domain/calendar/holidays';
 import { parvaName, SOURCE_LABEL, type DisplayParva } from '@/domain/calendar/provider';
 import { PAKSHA_LABEL, tithiLabel, type Paksha } from '@/domain/calendar/tithi';
-import { SLOT_LABEL, STATUS_INFO, summariseItems } from '@/domain/meals';
+import { SLOT_LABEL } from '@/domain/meals';
 import { useCurrentHousehold } from '@/features/household/household-context';
 import { useCatalogue } from '@/features/inventory/hooks';
 import { useDishIndex, usePlans } from '@/features/planner/hooks';
+import { cn } from '@/lib/cn';
 import { formatLongDate, formatShortDate, isIsoDate, type IsoDate } from '@/lib/dates';
 import { toUserMessage } from '@/lib/errors';
 import {
@@ -36,6 +47,7 @@ import {
 } from './api';
 import { HolidayTypeBadge, StatusBadge, UnverifiedBadge } from './badges';
 import { useInvalidateCalendar, type CalendarDay, type CalendarSettings } from './hooks';
+import { describeMeal } from './useRangeMeals';
 
 function formatTime(instant: Date, timeZone: string) {
   return new Intl.DateTimeFormat('en-IN', {
@@ -63,17 +75,26 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
     day.parvas.length === 0 && day.holidays.length === 0 && day.observances.length === 0;
 
   return (
-    <div className="space-y-5" data-testid="day-detail">
-      <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-semibold">{formatLongDate(day.date)}</h2>
-        {day.isToday && <Badge tone="sage">Today</Badge>}
-        {day.cookHoliday && <Badge tone="plum">Cook Holiday</Badge>}
+    <div className="space-y-6" data-testid="day-detail">
+      <div className="space-y-2">
+        <p className="text-[11px] font-semibold tracking-[0.18em] text-ink-subtle uppercase">
+          Selected day
+        </p>
+        <h2 className="text-2xl leading-tight font-extrabold tracking-tight">
+          {formatLongDate(day.date)}
+        </h2>
+        {(day.isToday || day.cookHoliday) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {day.isToday && <Badge tone="sage">Today</Badge>}
+            {day.cookHoliday && <Badge tone="plum">Cook Holiday</Badge>}
+          </div>
+        )}
       </div>
 
       <section aria-labelledby="jain-heading" className="space-y-3">
         <h3
           id="jain-heading"
-          className="text-sm font-semibold tracking-wide text-ink-subtle uppercase"
+          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-ink-subtle uppercase"
         >
           Jain calendar
         </h3>
@@ -83,9 +104,9 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
             tithis.
           </Alert>
         ) : day.jain ? (
-          <div className="space-y-1 text-sm">
+          <div className="space-y-1.5 rounded-2xl bg-cream-100 p-4 text-sm">
             <p>
-              <span className="font-medium">Tithi at sunrise:</span> {day.jain.label}
+              <span className="font-semibold">Tithi at sunrise:</span> {day.jain.label}
               {day.jain.vriddhiSecond && (
                 <span className="text-ink-muted"> (second day — vriddhi)</span>
               )}
@@ -105,7 +126,7 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
               </p>
             )}
             {day.jain.note && (
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-700">
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-amber-700 ring-1 ring-amber-700/15">
                 Review: {day.jain.note} How this affects Chovdas depends on the Ek-tithi / Be-tithi
                 convention, which isn't set yet.
               </p>
@@ -120,7 +141,7 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
         {day.superseded.map((s) => (
           <div
             key={`${s.paksha}-${s.parva}`}
-            className="space-y-1 rounded-xl border border-dashed border-cream-300 bg-cream-50 px-3 py-2.5 text-sm text-ink-muted"
+            className="space-y-1 rounded-2xl border border-dashed border-ink-200 bg-cream-50 px-4 py-3 text-sm text-ink-muted"
             data-testid={`superseded-${s.paksha}-${s.parva}`}
           >
             <p>
@@ -145,7 +166,7 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
       <section aria-labelledby="holiday-heading" className="space-y-2">
         <h3
           id="holiday-heading"
-          className="text-sm font-semibold tracking-wide text-ink-subtle uppercase"
+          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-ink-subtle uppercase"
         >
           Holidays &amp; festivals
         </h3>
@@ -156,10 +177,10 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
             {day.holidays.map((g) => (
               <li
                 key={g.name}
-                className="rounded-xl border border-cream-200 bg-white px-3 py-2.5 text-sm"
+                className="rounded-2xl bg-white px-4 py-3 text-sm ring-1 ring-cream-300/70"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-medium">{g.name}</span>
+                  <span className="font-semibold">{g.name}</span>
                   {[...new Set(g.entries.map((e) => e.type))].map((t) => (
                     <HolidayTypeBadge key={t} type={t} verified={g.verified} />
                   ))}
@@ -180,7 +201,7 @@ export function DayDetail({ day, settings }: { day: CalendarDay; settings: Calen
                               href={e.source.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-0.5 text-sage-700 underline-offset-2 hover:underline"
+                              className="inline-flex items-center gap-0.5 text-brand-700 underline-offset-2 hover:underline"
                             >
                               {e.source.publisher}
                               <ExternalLink className="size-3" aria-hidden />
@@ -239,11 +260,13 @@ function ParvaCard({ parva, settings }: { parva: DisplayParva; settings: Calenda
 
   return (
     <div
-      className="space-y-2 rounded-xl border border-saffron-200 bg-saffron-50/50 px-3 py-3 text-sm"
+      className="space-y-2 rounded-2xl border border-saffron-200 bg-saffron-50 px-4 py-3.5 text-sm shadow-[0_6px_20px_-12px_rgb(217_138_28/0.6)]"
       data-testid={`parva-${parva.paksha}-${parva.parva}`}
     >
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="font-semibold text-saffron-800">{parvaName(parva)}</span>
+        <span className="font-display text-base font-extrabold text-saffron-800">
+          {parvaName(parva)}
+        </span>
         <StatusBadge status={parva.status} />
       </div>
       <p className="text-ink-muted">
@@ -372,7 +395,7 @@ function ObservanceRow({
   const invalidate = useInvalidateCalendar();
   const [error, setError] = useState<string>();
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-saffron-200 bg-white px-3 py-2.5 text-sm">
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-saffron-200 bg-white px-4 py-3 text-sm">
       <span className="font-medium">{name}</span>
       <Badge tone="sage">
         <BadgeCheck className="size-3.5" aria-hidden />
@@ -455,7 +478,7 @@ function AdminAddJain({ date }: { date: IsoDate }) {
     );
   }
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl border border-cream-300 bg-white p-3">
+    <form onSubmit={submit} className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-cream-300">
       <p className="text-xs text-ink-muted">
         Enter only what your printed Jain calendar says for {formatShortDate(date)}.
       </p>
@@ -533,36 +556,67 @@ function DayMeals({ date }: { date: IsoDate }) {
   const catalogue = useCatalogue();
   const index = useDishIndex(catalogue.data);
   return (
-    <section aria-labelledby="meals-heading" className="space-y-2">
+    <section aria-labelledby="meals-heading" className="space-y-3">
       <div className="flex items-center gap-2">
         <h3
           id="meals-heading"
-          className="text-sm font-semibold tracking-wide text-ink-subtle uppercase"
+          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-ink-subtle uppercase"
         >
           Meals
         </h3>
         <Link
           to={`/planner?date=${date}`}
-          className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-sage-700 hover:text-sage-800"
+          className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-800"
         >
           <UtensilsCrossed className="size-4" aria-hidden /> Open in planner
         </Link>
       </div>
       {plans.isPending ? (
-        <p className="text-sm text-ink-muted">Loading…</p>
+        <div className="grid gap-2" role="status" aria-label="Loading meals">
+          <Skeleton className="h-16" />
+          <Skeleton className="h-16" />
+        </div>
       ) : (
-        <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1 text-sm">
+        <dl className="grid gap-2 text-sm">
           {(['lunch', 'dinner'] as const).map((slot) => {
             const plan = plans.data?.find((p) => p.slot === slot);
-            const text = plan
-              ? plan.items.length
-                ? summariseItems(plan.items, index.nameOf)
-                : STATUS_INFO[plan.status].label
-              : 'Not planned';
+            const meal = plan ? describeMeal(plan, index) : null;
             return (
-              <div key={slot} className="contents">
-                <dt className="text-ink-muted">{SLOT_LABEL[slot]}</dt>
-                <dd className={plan ? 'text-ink' : 'text-ink-muted'}>{text}</dd>
+              <div
+                key={slot}
+                className={cn(
+                  'flex items-center gap-3 rounded-2xl p-2 pr-3',
+                  meal ? 'bg-cream-100' : 'border border-dashed border-cream-300',
+                )}
+              >
+                {meal ? (
+                  <FoodImage
+                    mediaKey={meal.hasDishes ? meal.mediaKey : null}
+                    label={meal.label}
+                    sizes="64px"
+                    className="size-14 shrink-0 rounded-xl text-[11px]"
+                  />
+                ) : (
+                  <span
+                    className="grid size-14 shrink-0 place-items-center rounded-xl bg-cream-100 text-ink-subtle"
+                    aria-hidden
+                  >
+                    <UtensilsCrossed className="size-5" />
+                  </span>
+                )}
+                <div className="min-w-0">
+                  <dt className="text-[10px] font-semibold tracking-[0.16em] text-ink-subtle uppercase">
+                    {SLOT_LABEL[slot]}
+                  </dt>
+                  <dd
+                    className={cn(
+                      'font-semibold',
+                      meal ? 'text-ink' : 'font-medium text-ink-muted',
+                    )}
+                  >
+                    {meal ? meal.text : 'Not planned'}
+                  </dd>
+                </div>
               </div>
             );
           })}

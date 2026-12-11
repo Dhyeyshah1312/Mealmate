@@ -228,14 +228,19 @@ function ActionForm({
 
             {quantity !== null && after !== null && !wouldGoNegative && (
               <p
-                className="flex flex-wrap items-center gap-2 rounded-xl bg-cream-100 px-3 py-2 text-sm"
+                className="flex flex-wrap items-center gap-2.5 rounded-2xl bg-ink-900 px-4 py-3 text-sm text-ink-300"
                 data-testid="stock-preview"
               >
                 <span>{before === null ? 'Not counted' : formatAmount(before, stockUnit)}</span>
-                <ArrowRight className="size-4 text-ink-subtle" aria-hidden />
-                <span className="font-semibold">{formatAmount(after, stockUnit)}</span>
+                <ArrowRight className="size-4 text-brand-400" aria-hidden />
+                <span
+                  key={after}
+                  className="animate-rise rounded-full bg-lime-300 px-2.5 py-0.5 text-base font-extrabold text-ink-950 tabular-nums"
+                >
+                  {formatAmount(after, stockUnit)}
+                </span>
                 {unit.id !== stockUnit.id && inStock !== null && (
-                  <span className="text-ink-muted">
+                  <span className="text-ink-300">
                     ({formatAmount(quantity, unit)} = {formatAmount(inStock, stockUnit)})
                   </span>
                 )}

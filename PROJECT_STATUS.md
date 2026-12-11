@@ -22,6 +22,40 @@ M4 (Menu Planner) was closed on 3 Dec 2026 after the owner's live-project testin
 
 M1 remains open only for the first GitHub Actions run (owner will push later).
 
+## MealMate 2.0 — UI/UX redesign (11 Dec 2026, implemented; photos and owner review pending)
+
+The presentation layer was redesigned on the owner's direction (ink / cream / coral / lime / peach, editorial type, image-led layouts, motion). No database, RPC, RLS, rule or route changes. See ARCHITECTURE.md §13 for the design system.
+
+**Delivered**
+- **Foundation:** new tokens, self-hosted fonts and UI kit, lazy `motion` (strict `m.*`), CSS entrance/reveal animations that respect reduced motion, and the `FoodImage` component with photo resolvers.
+- **Shell:** floating ink sidebar and phone dock with an animated lime indicator, page transitions, skeleton loading.
+- **Redesigned screens:**
+  - Dashboard: greeting hero, quick actions, today's lunch and dinner, the next six days, check-in, household activity, calendar, stock and groceries.
+  - Planner: visual week board; dragging a day opens the existing Copy flow, and nothing saves on drop.
+  - Dish catalogue, plus a new dish detail page at `/inventory/:dishId`.
+  - Kitchen Stock (level meters, status icons and text), Shopping.
+  - Calendar, with a new Week view. Provisional labelling is unchanged.
+  - Sign-in, onboarding and invite (split-screen), Cook View, History, Suggestions, Settings (with a Photo credits card).
+- **Fixes found while redesigning:** Cook View showed the cook holiday in saffron (the parva colour); it is now plum.
+
+**Results:**
+- typecheck, lint (0 warnings), format: clean
+- unit tests: 373/373
+- database tests: 285/285
+- e2e: 262 passed, 10 skipped as before, across 4 device profiles
+- production build: passes
+
+No test assertion was weakened. The one test selector changed is the More-sheet label (it now uses `data-nav-label` instead of a CSS class). The unit-test timeout was raised to 15 s because jsdom is slow with the larger month grid.
+
+**Open items**
+1. **Food photography not yet added.** The curation run (Wikimedia Commons, vegetarian-only, licensed) was stopped at the owner's request to save time. Every photo slot currently shows a designed monogram tile; `src/lib/media/manifest.ts` is an empty stub. Follow-up: finish `scripts/media` (search → pick → `build.mjs`). The resolvers and credits card pick the photos up automatically.
+2. **Lighthouse mobile performance on /sign-in is 86** (desktop 99; accessibility, best practices and SEO all 100). It was 94 before the redesign, so this is below the M10 target of 90.
+   - Done already: preloading the three above-the-fold fonts and deferring the animation engine to idle raised it from 83 to 86.
+   - Remaining cause: render delay of the sign-in route (larger stylesheet, web fonts).
+   - Next steps to try: trim the stylesheet or inline critical CSS, drop one display font, or make the sign-in route non-lazy.
+3. **Not seen by a person yet:** the new design with real photos, drag-to-copy in a real browser, and real devices. Owner review is needed.
+4. **Not committed or pushed.**
+
 ## Milestone summary
 
 | Milestone | Status |

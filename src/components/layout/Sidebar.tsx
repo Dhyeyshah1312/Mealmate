@@ -1,8 +1,11 @@
 import { NavLink } from 'react-router';
+import { m } from 'motion/react';
 import { cn } from '@/lib/cn';
-import { BRAND, SECTIONS, SIDEBAR_GROUPS, type NavSection } from '@/app/navigation';
+import { SPRING } from '@/lib/motion/spring';
+import { SECTIONS, SIDEBAR_GROUPS, type NavSection } from '@/app/navigation';
 import { HouseholdSwitcher } from '@/features/household/HouseholdSwitcher';
 import { useCurrentHousehold } from '@/features/household/household-context';
+import { BrandMark } from './BrandMark';
 
 function SidebarLink({ section }: { section: NavSection }) {
   const Icon = section.icon;
@@ -12,47 +15,64 @@ function SidebarLink({ section }: { section: NavSection }) {
       end={section.path === '/'}
       className={({ isActive }) =>
         cn(
-          'flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors',
-          isActive
-            ? 'bg-sage-100 text-sage-800'
-            : 'text-ink-muted hover:bg-cream-200/70 hover:text-ink',
+          'group relative flex h-11 items-center gap-3 rounded-2xl px-3.5 text-[14px] font-semibold transition-colors duration-200',
+          isActive ? 'text-ink-950' : 'text-ink-300 hover:bg-white/[0.06] hover:text-white',
         )
       }
     >
-      <Icon className="size-[18px] shrink-0" aria-hidden />
-      {section.label}
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <m.span
+              layoutId="sidebar-active"
+              className="absolute inset-0 rounded-2xl bg-lime-300 shadow-[var(--shadow-glow-lime)]"
+              transition={SPRING.snappy}
+              aria-hidden
+            />
+          )}
+          <Icon
+            className="relative size-[18px] shrink-0 transition-transform duration-300 group-hover:scale-110"
+            aria-hidden
+          />
+          <span className="relative">{section.label}</span>
+        </>
+      )}
     </NavLink>
   );
 }
 
 export function Sidebar() {
-  const BrandIcon = BRAND.icon;
   const { household, memberships } = useCurrentHousehold();
   return (
     <aside
       data-testid="sidebar"
-      className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-cream-200 bg-cream-50 lg:flex"
+      className="surface-ink fixed inset-y-3 left-3 hidden w-[17rem] flex-col overflow-hidden rounded-[1.75rem] lg:flex"
     >
-      <div className="flex h-16 items-center gap-2.5 px-5">
-        <div className="grid size-9 place-items-center rounded-xl bg-sage-600 text-white">
-          <BrandIcon className="size-5" aria-hidden />
-        </div>
-        <span className="text-lg font-semibold tracking-tight">{BRAND.name}</span>
+      <div className="flex h-20 items-center px-6">
+        <BrandMark tone="dark" />
       </div>
-      <div className="px-5 pb-3" data-testid="current-household">
+      <div
+        className="mx-4 mb-3 rounded-2xl bg-white/[0.05] px-3.5 py-3 ring-1 ring-white/10"
+        data-testid="current-household"
+      >
+        <p className="text-[10px] font-semibold tracking-[0.16em] text-ink-300 uppercase">
+          Household
+        </p>
         {memberships.length > 1 ? (
-          <HouseholdSwitcher compact />
+          <div className="mt-1 [&_select]:bg-ink-800 [&_select]:text-cream-50 [&_select]:ring-white/10">
+            <HouseholdSwitcher compact />
+          </div>
         ) : (
-          <p className="truncate text-sm text-ink-muted">{household.name}</p>
+          <p className="mt-0.5 truncate text-sm font-semibold text-cream-50">{household.name}</p>
         )}
       </div>
-      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 py-2">
+      <nav aria-label="Main" className="no-scrollbar flex-1 overflow-y-auto px-3 py-2">
         {SIDEBAR_GROUPS.map((group) => (
           <div key={group.label} className="mb-5">
-            <p className="px-3 pb-1.5 text-xs font-semibold tracking-wide text-ink-subtle uppercase">
+            <p className="px-3.5 pb-2 text-[10px] font-semibold tracking-[0.18em] text-ink-300/80 uppercase">
               {group.label}
             </p>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               {group.items.map((id) => (
                 <SidebarLink key={id} section={SECTIONS[id]} />
               ))}
@@ -60,7 +80,7 @@ export function Sidebar() {
           </div>
         ))}
       </nav>
-      <div className="border-t border-cream-200 px-3 py-3">
+      <div className="border-t border-white/10 px-3 py-3">
         <SidebarLink section={SECTIONS.settings} />
       </div>
     </aside>

@@ -21,6 +21,7 @@ import {
   useIngredients,
   type DishIngredient,
 } from './ingredients';
+import { StockThumb } from './visual';
 
 /**
  * The stock items a dish uses, with an optional quantity per serving of the dish.
@@ -52,7 +53,7 @@ export function DishIngredients({ dishId, canEdit }: { dishId: string; canEdit: 
       className="mt-5 space-y-2 border-t border-cream-200 pt-4"
       data-testid="dish-ingredients"
     >
-      <h3 id={`ingredients-${dishId}`} className="text-sm font-semibold">
+      <h3 id={`ingredients-${dishId}`} className="text-base font-bold">
         Ingredients from stock
       </h3>
       <p className="text-xs text-ink-muted">
@@ -80,9 +81,10 @@ export function DishIngredients({ dishId, canEdit }: { dishId: string; canEdit: 
               );
             }
             return (
-              <li key={r.id} className="flex items-center gap-2 py-2">
+              <li key={r.id} className="flex items-center gap-3 py-2">
+                <StockThumb name={item?.name ?? ''} className="size-10 rounded-xl" sizes="40px" />
                 <span className="min-w-0 flex-1">
-                  <span className="font-medium">{item?.name ?? 'Removed item'}</span>{' '}
+                  <span className="font-semibold">{item?.name ?? 'Removed item'}</span>{' '}
                   <span className="text-ink-muted">
                     {r.quantity !== null && unit
                       ? formatAmount(r.quantity, unit)
@@ -95,7 +97,7 @@ export function DishIngredients({ dishId, canEdit }: { dishId: string; canEdit: 
                     <button
                       type="button"
                       aria-label={`Edit ${item?.name ?? 'ingredient'}`}
-                      className="grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-cream-200"
+                      className="grid size-10 place-items-center rounded-full text-ink-muted hover:bg-cream-200 hover:text-ink"
                       onClick={() => setEditing(r.id)}
                     >
                       <Pencil className="size-4" aria-hidden />
@@ -138,7 +140,7 @@ function RemoveButton({ id, name }: { id: string; name: string }) {
     <button
       type="button"
       aria-label={`Remove ${name}`}
-      className="grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-cream-200"
+      className="grid size-10 place-items-center rounded-full text-ink-muted hover:bg-cream-200 hover:text-ink"
       onClick={async () => {
         try {
           await removeIngredient(id);
@@ -213,7 +215,7 @@ function IngredientForm({
   }
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl bg-cream-100 p-3" noValidate>
+    <form onSubmit={submit} className="space-y-3 rounded-2xl bg-cream-100 p-4" noValidate>
       {!fixedItem && (
         <Field label="Stock item">
           {(props) => (

@@ -25,7 +25,7 @@ export function UpdateBanner() {
       data-testid="update-banner"
     >
       <div className="flex w-full max-w-sm flex-wrap items-center gap-3 rounded-2xl bg-white p-4 text-sm text-ink shadow-[var(--shadow-raised)]">
-        <RefreshCw className="size-5 shrink-0 text-sage-600" aria-hidden />
+        <RefreshCw className="size-5 shrink-0 text-brand-600" aria-hidden />
         <p className="min-w-0 flex-1 font-medium">A new version of MealMate is available.</p>
         <div className="flex gap-2">
           <Button size="sm" onClick={() => void updateServiceWorker(true)}>

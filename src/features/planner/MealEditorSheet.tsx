@@ -47,7 +47,9 @@ import {
   useInvalidatePlanner,
   type DishIndex,
 } from './hooks';
+import { FoodImage } from '@/components/media/FoodImage';
 import { DinnerPicker, LunchPicker } from './MealPickers';
+import { mealLabel, mealPhoto } from './media';
 
 export interface MealTarget {
   date: IsoDate;
@@ -176,6 +178,8 @@ function MealEditor({
         </Alert>
       )}
       {plan?.approval === 'draft' && <Badge tone="amber">Draft</Badge>}
+
+      {hasDishes && <MealPreview slot={slot} items={items} index={index} />}
 
       <Field label="What's happening?" hint={STATUS_INFO[status].hint || undefined}>
         {(p) => (
@@ -355,6 +359,14 @@ function ReadOnlyMeal({
   }
   return (
     <div className="space-y-2 text-sm">
+      {plan.items.length > 0 && (
+        <FoodImage
+          mediaKey={mealPhoto(plan.items, index)}
+          label={mealLabel(plan.items, index)}
+          sizes="(min-width: 640px) 600px, 100vw"
+          className="mb-3 aspect-[16/9] w-full rounded-3xl"
+        />
+      )}
       <p className="font-medium">{STATUS_INFO[plan.status].label}</p>
       {plan.items.length > 0 && <p>{summariseItems(plan.items, index.nameOf)}</p>}
       {plan.notes && <p className="text-ink-muted">{plan.notes}</p>}
@@ -422,9 +434,12 @@ function Combinations({
   }
 
   return (
-    <section aria-label="Saved combinations" className="space-y-2 rounded-2xl bg-cream-100 p-4">
+    <section
+      aria-label="Saved combinations"
+      className="space-y-3 rounded-3xl bg-peach-100 p-4 ring-1 ring-peach-200"
+    >
       <h3 className="flex items-center gap-1.5 text-sm font-semibold">
-        <Bookmark className="size-4 text-sage-600" aria-hidden /> Saved combinations
+        <Bookmark className="size-4 text-brand-600" aria-hidden /> Saved combinations
       </h3>
       {list.length === 0 ? (
         <p className="text-sm text-ink-muted">None saved for {slot} yet.</p>
@@ -433,7 +448,7 @@ function Combinations({
           {list.map((c) => (
             <li
               key={c.id}
-              className="inline-flex items-center rounded-full border border-cream-300 bg-white"
+              className="inline-flex items-center rounded-full bg-white shadow-[var(--shadow-card)] ring-1 ring-peach-200"
             >
               {confirmDelete === c.id ? (
                 <span className="flex items-center gap-1 px-2 text-sm">
@@ -449,7 +464,7 @@ function Combinations({
                 <>
                   <button
                     type="button"
-                    className="h-9 pr-1 pl-3.5 text-sm font-medium hover:text-sage-700"
+                    className="h-10 pr-1 pl-4 text-sm font-semibold hover:text-brand-700"
                     title={summariseItems(c.items, index.nameOf)}
                     aria-label={`Use ${c.name}`}
                     onClick={() => onApply(c)}
@@ -459,7 +474,7 @@ function Combinations({
                   <button
                     type="button"
                     aria-label={`Delete ${c.name}`}
-                    className="grid size-8 place-items-center rounded-full text-ink-subtle hover:text-danger-700"
+                    className="grid size-10 place-items-center rounded-full text-ink-subtle hover:text-danger-700"
                     onClick={() => setConfirmDelete(c.id)}
                   >
                     <X className="size-3.5" aria-hidden />
@@ -507,5 +522,39 @@ function Combinations({
         </Button>
       )}
     </section>
+  );
+}
+
+/** Live summary of what is being planned, led by the main dish photo. */
+function MealPreview({
+  slot,
+  items,
+  index,
+}: {
+  slot: MealSlot;
+  items: PlanItem[];
+  index: DishIndex;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <div
+      className="flex animate-[rise_420ms_var(--ease-out-expo)_both] items-center gap-3 rounded-3xl bg-ink-900 p-2.5 pr-4 text-cream-50 shadow-[var(--shadow-lift)]"
+      data-testid="meal-preview"
+    >
+      <FoodImage
+        mediaKey={mealPhoto(items, index)}
+        label={mealLabel(items, index)}
+        sizes="96px"
+        className="size-16 shrink-0 rounded-2xl text-[10px]"
+      />
+      <div className="min-w-0">
+        <p className="text-[10px] font-bold tracking-[0.16em] text-lime-300 uppercase">
+          Your {SLOT_LABEL[slot].toLowerCase()}
+        </p>
+        <p className="mt-0.5 line-clamp-2 text-sm font-semibold">
+          {summariseItems(items, index.nameOf)}
+        </p>
+      </div>
+    </div>
   );
 }

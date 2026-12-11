@@ -168,7 +168,7 @@ export function IngredientCheckSheet({
           {draftPlans.length > 0 && (
             <section
               aria-label="Draft meals"
-              className="space-y-2 rounded-xl bg-amber-50 p-3 text-amber-900"
+              className="space-y-2 rounded-2xl bg-amber-50 p-4 text-amber-900"
               data-testid="draft-meals"
             >
               <p className="flex items-center gap-2 font-medium">
@@ -189,7 +189,7 @@ export function IngredientCheckSheet({
               <label className="flex items-start gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="mt-0.5 size-4 accent-sage-600"
+                  className="mt-0.5 size-4 accent-brand-600"
                   checked={includeDrafts}
                   onChange={(e) => setIncludeDrafts(e.target.checked)}
                 />

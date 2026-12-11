@@ -1,4 +1,5 @@
 import { useId, type KeyboardEvent } from 'react';
+import { m } from 'motion/react';
 import { cn } from '@/lib/cn';
 
 export interface SegmentOption<T extends string> {
@@ -49,7 +50,7 @@ export function SegmentedControl<T extends string>({
       aria-label={label}
       aria-disabled={disabled || undefined}
       onKeyDown={onKeyDown}
-      className={cn('inline-flex rounded-xl bg-cream-200/70 p-1', className)}
+      className={cn('inline-flex rounded-full bg-cream-200/80 p-1', className)}
     >
       {options.map((option) => {
         const checked = option.value === value;
@@ -65,11 +66,19 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               'disabled:cursor-not-allowed',
-              'h-9 flex-1 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors',
-              checked ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-ink',
+              'relative h-9 flex-1 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors',
+              checked ? 'text-cream-50' : 'text-ink-muted hover:text-ink',
             )}
           >
-            {option.label}
+            {checked && (
+              <m.span
+                layoutId={`${id}-thumb`}
+                className="absolute inset-0 rounded-full bg-ink-900 shadow-[0_4px_12px_-4px_rgb(33_27_39/0.6)]"
+                transition={{ type: 'spring', stiffness: 520, damping: 38 }}
+                aria-hidden
+              />
+            )}
+            <span className="relative">{option.label}</span>
           </button>
         );
       })}

@@ -1,36 +1,74 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
 
 /*
- * MealMate design tokens.
- * Warm cream surfaces, sage primary, plus semantic tones reserved for specific meanings:
+ * MealMate 2.0 — "Kitchen Editorial" design tokens.
+ *
+ * Core palette (owner direction):
+ *   ink    #211B27  — text, dark immersive surfaces, primary buttons
+ *   cream  #F7F3EC  — the canvas
+ *   coral  #F15B45  — brand accent (`brand-*`; brand-600/700 are the AA-safe text/fill shades)
+ *   lime   #D7EB83  — "active / selected / fresh" highlights (always with ink text)
+ *   peach  #E9C9B4  — warm secondary surfaces
+ *
+ * Semantic tones keep their meanings from M5 (never reuse them decoratively):
  *   saffron    = Jain parva tithi (Pacham / Atham / Chovdas)
- *   terracotta = public holidays & festivals
+ *   terracotta = public holidays & festivals (a rose hue, so it never reads as the coral brand)
  *   plum       = Sunday cook holiday
+ *
+ * Contrast (WCAG AA, checked): ink-muted ≥ 5.7:1 and ink-subtle ≥ 4.7:1 on every cream surface;
+ * white on brand-600 5.1:1; ink on brand-500 5.1:1; ink on lime 12.9:1.
  */
 @theme {
   --font-sans:
-    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    'Noto Sans', 'Noto Sans Gujarati', sans-serif;
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Gujarati', sans-serif;
+  --font-display:
+    'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
 
-  --color-cream-50: #fdfbf6;
-  --color-cream-100: #f8f5ee;
-  --color-cream-200: #efe9dc;
-  --color-cream-300: #e2d9c6;
+  --color-ink: #211b27;
+  --color-ink-muted: #5e5664;
+  --color-ink-subtle: #6b6270;
+  --color-ink-950: #16121a;
+  --color-ink-900: #211b27;
+  --color-ink-800: #2c2533;
+  --color-ink-700: #3a3242;
+  --color-ink-600: #4f4757;
+  --color-ink-300: #b9b0be;
+  --color-ink-200: #d9d2dc;
 
-  --color-sage-50: #f2f6f1;
-  --color-sage-100: #e1eadf;
-  --color-sage-200: #c4d5c0;
-  --color-sage-300: #a0bb9a;
-  --color-sage-400: #7d9f76;
-  --color-sage-500: #5f7d5a;
-  --color-sage-600: #4c6648;
-  --color-sage-700: #3d5139;
-  --color-sage-800: #2f3e2c;
-  --color-sage-900: #222d20;
+  --color-cream-50: #fcfaf6;
+  --color-cream-100: #f7f3ec;
+  --color-cream-200: #eee7db;
+  --color-cream-300: #e0d6c6;
 
-  --color-ink: #1f2420;
-  --color-ink-muted: #5b635a;
-  --color-ink-subtle: #7c847a;
+  --color-brand-50: #fef2ef;
+  --color-brand-100: #fde1db;
+  --color-brand-200: #fbc3b7;
+  --color-brand-300: #f79a88;
+  --color-brand-400: #f4765f;
+  --color-brand-500: #f15b45;
+  --color-brand-600: #c83a26;
+  --color-brand-700: #a8321f;
+  --color-brand-800: #7e2618;
+  --color-brand-900: #521910;
+
+  --color-lime-100: #f3f9d8;
+  --color-lime-200: #e8f3b4;
+  --color-lime-300: #d7eb83;
+  --color-lime-400: #c5de5c;
+  --color-lime-600: #7c9128;
+  --color-lime-800: #4f5e12;
+
+  --color-peach-100: #f8ece3;
+  --color-peach-200: #f1dccd;
+  --color-peach-300: #e9c9b4;
+  --color-peach-500: #c99a7c;
+  --color-peach-700: #8a5f45;
 
   --color-saffron-50: #fdf3e1;
   --color-saffron-100: #fae6c2;
@@ -39,11 +77,11 @@
   --color-saffron-700: #94590a;
   --color-saffron-800: #73450a;
 
-  --color-terracotta-50: #fbece7;
-  --color-terracotta-500: #c0573e;
-  --color-terracotta-700: #8c3826;
+  --color-terracotta-50: #fbeaf0;
+  --color-terracotta-500: #c2416b;
+  --color-terracotta-700: #8e2a4c;
 
-  --color-plum-50: #f4eef7;
+  --color-plum-50: #f3eef8;
   --color-plum-500: #7a5c8a;
   --color-plum-700: #57406a;
 
@@ -55,16 +93,25 @@
   --color-info-50: #eaf2f8;
   --color-info-700: #2c5d82;
 
-  --radius-card: 1.25rem;
-  --shadow-card: 0 1px 2px rgb(31 36 32 / 0.04), 0 4px 16px rgb(31 36 32 / 0.05);
-  --shadow-raised: 0 2px 4px rgb(31 36 32 / 0.06), 0 12px 32px rgb(31 36 32 / 0.1);
+  --radius-card: 1.5rem;
+  --radius-tile: 1.125rem;
+  --shadow-card: 0 1px 1px rgb(33 27 39 / 0.03), 0 6px 24px -6px rgb(33 27 39 / 0.08);
+  --shadow-raised: 0 2px 6px rgb(33 27 39 / 0.06), 0 24px 48px -12px rgb(33 27 39 / 0.22);
+  --shadow-lift: 0 10px 30px -10px rgb(33 27 39 / 0.35);
+  --shadow-glow-lime: 0 0 0 1px rgb(215 235 131 / 0.5), 0 8px 24px -8px rgb(215 235 131 / 0.6);
 
-  --animate-sheet-up: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-fade-in: fade-in 160ms ease-out;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-sheet-up: sheet-up 320ms var(--ease-out-expo);
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-rise: rise 520ms var(--ease-out-expo) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
 
   @keyframes sheet-up {
     from {
-      transform: translateY(16px);
+      transform: translateY(24px);
       opacity: 0;
     }
     to {
@@ -80,6 +127,32 @@
       opacity: 1;
     }
   }
+  @keyframes rise {
+    from {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+    }
+  }
 }
 
 @layer base {
@@ -88,10 +161,143 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-cream-100 text-ink font-sans antialiased;
+    @apply bg-cream-100 font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-sage-500;
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  ::selection {
+    @apply bg-lime-300 text-ink;
+  }
+}
+
+@layer components {
+  /* Editorial serif accent: use on one or two words of a large heading, never body copy. */
+  .editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Dark immersive surface (hero bands, Cook View, sidebar). */
+  .surface-ink {
+    @apply bg-ink-900 text-cream-100;
+    background-image:
+      radial-gradient(120% 80% at 100% 0%, rgb(241 91 69 / 0.16), transparent 55%),
+      radial-gradient(90% 70% at 0% 100%, rgb(215 235 131 / 0.08), transparent 60%);
+  }
+  /* Frosted panel for content placed over photography. Used sparingly. */
+  .glass {
+    background: rgb(33 27 39 / 0.42);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .glass-light {
+    background: rgb(252 250 246 / 0.72);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.6);
+  }
+  /* Bottom-weighted scrim so text over photos stays legible (AA) regardless of the image. */
+  .scrim-b {
+    background: linear-gradient(
+      180deg,
+      rgb(22 18 26 / 0) 30%,
+      rgb(22 18 26 / 0.55) 62%,
+      rgb(22 18 26 / 0.88) 100%
+    );
+  }
+  .scrim-l {
+    background: linear-gradient(
+      90deg,
+      rgb(22 18 26 / 0.9) 0%,
+      rgb(22 18 26 / 0.62) 45%,
+      rgb(22 18 26 / 0.05) 100%
+    );
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-cream-200) 0%,
+      var(--color-cream-50) 50%,
+      var(--color-cream-200) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+  /* Entrance: children rise in sequence (first 12 staggered, the rest arrive with the 12th). */
+  .stagger > * {
+    animation: rise 560ms var(--ease-out-expo) both;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .stagger > :nth-child(4) {
+    animation-delay: 165ms;
+  }
+  .stagger > :nth-child(5) {
+    animation-delay: 220ms;
+  }
+  .stagger > :nth-child(6) {
+    animation-delay: 275ms;
+  }
+  .stagger > :nth-child(7) {
+    animation-delay: 330ms;
+  }
+  .stagger > :nth-child(8) {
+    animation-delay: 385ms;
+  }
+  .stagger > :nth-child(9) {
+    animation-delay: 440ms;
+  }
+  .stagger > :nth-child(10) {
+    animation-delay: 495ms;
+  }
+  .stagger > :nth-child(11) {
+    animation-delay: 550ms;
+  }
+  .stagger > :nth-child(12) {
+    animation-delay: 605ms;
+  }
+  .stagger > :nth-child(n + 13) {
+    animation-delay: 660ms;
+  }
+  .page-enter {
+    animation: rise 480ms var(--ease-out-expo) both;
+  }
+  /* Scroll-triggered reveal, progressive enhancement (no JS; content is never hidden without support). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  /* Photo cards: slow, subtle zoom on hover/focus. */
+  .zoom-media {
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  .group:hover .zoom-media,
+  .group:focus-visible .zoom-media,
+  .group:focus-within .zoom-media {
+    transform: scale(1.06);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -100,6 +306,8 @@
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }

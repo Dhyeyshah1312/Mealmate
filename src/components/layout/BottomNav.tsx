@@ -1,16 +1,30 @@
 import { useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { Ellipsis } from 'lucide-react';
+import { m } from 'motion/react';
 import { cn } from '@/lib/cn';
+import { SPRING } from '@/lib/motion/spring';
 import { MOBILE_MORE, MOBILE_PRIMARY, SECTIONS, sectionForPath } from '@/app/navigation';
 import { Sheet } from '@/components/ui';
 
 const itemClass = (active: boolean) =>
   cn(
-    'flex flex-1 flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-[11px] font-medium transition-colors',
-    active ? 'text-sage-700' : 'text-ink-subtle hover:text-ink',
+    'relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[10.5px] font-semibold tracking-wide transition-colors duration-200',
+    active ? 'text-ink-950' : 'text-ink-300 hover:text-white',
   );
 
+function ActivePill() {
+  return (
+    <m.span
+      layoutId="bottom-nav-active"
+      className="absolute inset-0 rounded-full bg-lime-300"
+      transition={SPRING.snappy}
+      aria-hidden
+    />
+  );
+}
+
+/** Floating dock on phones and tablets: four destinations plus "More". */
 export function BottomNav() {
   const [moreOpen, setMoreOpen] = useState(false);
   const location = useLocation();
@@ -23,9 +37,9 @@ export function BottomNav() {
       <nav
         aria-label="Main"
         data-testid="bottom-nav"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-cream-200 bg-cream-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 lg:hidden"
       >
-        <div className="mx-auto flex max-w-lg">
+        <div className="surface-ink mx-auto flex max-w-md gap-1 rounded-full p-1.5 shadow-[var(--shadow-raised)] ring-1 ring-white/10">
           {MOBILE_PRIMARY.map((id) => {
             const section = SECTIONS[id];
             const Icon = section.icon;
@@ -38,15 +52,9 @@ export function BottomNav() {
               >
                 {({ isActive }) => (
                   <>
-                    <span
-                      className={cn(
-                        'grid h-7 w-12 place-items-center rounded-full transition-colors',
-                        isActive && 'bg-sage-100',
-                      )}
-                    >
-                      <Icon className="size-5" aria-hidden />
-                    </span>
-                    {section.shortLabel}
+                    {isActive && <ActivePill />}
+                    <Icon className="relative size-5" aria-hidden />
+                    <span className="relative">{section.shortLabel}</span>
                   </>
                 )}
               </NavLink>
@@ -59,21 +67,15 @@ export function BottomNav() {
             aria-haspopup="dialog"
             aria-expanded={moreOpen}
           >
-            <span
-              className={cn(
-                'grid h-7 w-12 place-items-center rounded-full',
-                moreActive && 'bg-sage-100',
-              )}
-            >
-              <Ellipsis className="size-5" aria-hidden />
-            </span>
-            More
+            {moreActive && <ActivePill />}
+            <Ellipsis className="relative size-5" aria-hidden />
+            <span className="relative">More</span>
           </button>
         </div>
       </nav>
 
       <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="More">
-        <ul className="grid grid-cols-1 gap-1 pb-2">
+        <ul className="stagger grid grid-cols-1 gap-2 pb-2 sm:grid-cols-2">
           {MOBILE_MORE.map((id) => {
             const section = SECTIONS[id];
             const Icon = section.icon;
@@ -88,15 +90,24 @@ export function BottomNav() {
                   }}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors',
-                    active ? 'bg-sage-100' : 'hover:bg-cream-200/70',
+                    'flex w-full items-center gap-3 rounded-3xl p-3 text-left ring-1 transition-all duration-200 active:scale-[0.98]',
+                    active
+                      ? 'bg-lime-300 ring-lime-400'
+                      : 'bg-white ring-cream-300/70 hover:ring-ink-200',
                   )}
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-sage-600 shadow-sm">
+                  <span
+                    className={cn(
+                      'grid size-11 shrink-0 place-items-center rounded-2xl',
+                      active ? 'bg-ink-900 text-lime-300' : 'bg-cream-100 text-ink',
+                    )}
+                  >
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium text-ink">{section.label}</span>
+                    <span data-nav-label className="block text-sm font-bold text-ink">
+                      {section.label}
+                    </span>
                     <span className="block truncate text-xs text-ink-muted">
                       {section.description}
                     </span>

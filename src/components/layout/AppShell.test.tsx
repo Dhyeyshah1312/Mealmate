@@ -58,7 +58,7 @@ describe('AppShell navigation', () => {
     const sheet = screen.getByRole('dialog', { name: 'More' });
     const labels = within(sheet)
       .getAllByRole('button')
-      .map((b) => b.querySelector('.font-medium')?.textContent)
+      .map((b) => b.querySelector('[data-nav-label]')?.textContent)
       .filter(Boolean);
     expect(labels).toEqual([
       'Food Inventory',

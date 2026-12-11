@@ -103,7 +103,7 @@ export function HouseholdForm({
 
       <fieldset className="space-y-4 rounded-2xl border border-cream-200 p-4">
         <legend className="flex items-center gap-1.5 px-1 text-sm font-medium">
-          <MapPin className="size-4 text-sage-600" aria-hidden /> Location
+          <MapPin className="size-4 text-brand-600" aria-hidden /> Location
         </legend>
         <p className="-mt-1 text-xs text-ink-muted">
           Used for sunrise times on the Jain calendar and for local dates. Defaults to Ahmedabad.

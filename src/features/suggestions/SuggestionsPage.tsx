@@ -16,6 +16,8 @@ import {
   useToast,
 } from '@/components/ui';
 import { SECTIONS } from '@/app/navigation';
+import { dishImage, heroImage } from '@/lib/media/resolve';
+import { FoodImage } from '@/components/media/FoodImage';
 import { SLOT_LABEL, STATUS_INFO, summariseItems, type MealSlot } from '@/domain/meals';
 import {
   fillWeek,
@@ -132,6 +134,8 @@ export default function SuggestionsPage() {
       <PageHeader
         title={SECTIONS.suggestions.label}
         description={SECTIONS.suggestions.description}
+        eyebrow="Fresh ideas"
+        media={heroImage('hero-spices')}
       />
       <div className="space-y-4">
         <Card>
@@ -189,7 +193,7 @@ export default function SuggestionsPage() {
                     <label key={s} className="flex items-center gap-2">
                       <input
                         type="checkbox"
-                        className="size-5 accent-sage-600"
+                        className="size-5 accent-brand-600"
                         checked={slots.includes(s)}
                         onChange={(e) => {
                           setSlots(
@@ -303,6 +307,12 @@ function describe(s: Suggestion, nameOf: (id: string) => string | undefined): st
   return s.items.length ? summariseItems(s.items, nameOf) : STATUS_INFO[s.status].label;
 }
 
+function suggestionPhoto(r: Suggestion, nameOf: (id: string) => string | undefined) {
+  const lead = r.items.find((i) => i.role === 'primary' || i.role === 'dinner_dish') ?? r.items[0];
+  const name = lead ? (lead.dish_id ? nameOf(lead.dish_id) : lead.custom_name) : undefined;
+  return name ? dishImage({ name }) : null;
+}
+
 function Results({
   mode,
   results,
@@ -377,18 +387,18 @@ function Results({
     <Card>
       <CardHeader title="Suggestions" subtitle="Nothing is saved until you choose to." />
       <CardBody className="space-y-4">
-        <ul className="divide-y divide-cream-200" data-testid="suggestions">
+        <ul className="stagger space-y-3" data-testid="suggestions">
           {results.map((r, i) => {
             const idx = suggestions.indexOf(r as Suggestion);
             return (
               <li
                 key={`${r.date}-${r.slot}-${i}`}
-                className="flex flex-wrap items-start gap-3 py-3"
+                className="flex flex-wrap items-center gap-3 rounded-[var(--radius-tile)] bg-cream-100/70 p-3 ring-1 ring-cream-300/60"
               >
                 {!single && isSuggestion(r) && (
                   <input
                     type="checkbox"
-                    className="mt-1 size-5 accent-sage-600"
+                    className="mt-1 size-5 accent-brand-600"
                     aria-label={`Include ${SLOT_LABEL[r.slot].toLowerCase()} ${r.date}`}
                     checked={included.has(idx)}
                     onChange={(e) => {
@@ -399,13 +409,21 @@ function Results({
                     }}
                   />
                 )}
+                <FoodImage
+                  mediaKey={isSuggestion(r) ? suggestionPhoto(r, nameOf) : null}
+                  label={SLOT_LABEL[r.slot]}
+                  sizes="80px"
+                  className="size-16 shrink-0 rounded-2xl text-[10px] sm:size-20"
+                />
                 <div className="min-w-0 flex-1 text-sm">
-                  <p className="font-medium">
+                  <p className="font-bold">
                     {formatShortDate(r.date)} · {SLOT_LABEL[r.slot]}
                   </p>
                   {isSuggestion(r) ? (
                     <>
-                      <p data-testid="suggestion-text">{describe(r, nameOf)}</p>
+                      <p data-testid="suggestion-text" className="text-[15px] font-semibold">
+                        {describe(r, nameOf)}
+                      </p>
                       <p className="text-ink-subtle">{r.reasons.join(' · ')}</p>
                     </>
                   ) : (
@@ -435,7 +453,7 @@ function Results({
           >
             <input
               type="checkbox"
-              className="mt-0.5 size-5 accent-sage-600"
+              className="mt-0.5 size-5 accent-brand-600"
               checked={replace}
               onChange={(e) => setReplace(e.target.checked)}
             />
@@ -536,7 +554,7 @@ function DraftApprovals({
         title="Drafts waiting for approval"
         subtitle="Drafts don't count as the plan until approved. Edit any of them in the planner."
         action={
-          <Link to="/planner" className="text-sm font-medium text-sage-700 hover:text-sage-800">
+          <Link to="/planner" className="text-sm font-medium text-brand-700 hover:text-brand-800">
             Planner
           </Link>
         }

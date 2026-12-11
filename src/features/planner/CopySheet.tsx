@@ -18,6 +18,8 @@ import { useInvalidatePlanner } from './hooks';
 export interface CopyRequest {
   mode: 'day' | 'week';
   from: IsoDate;
+  /** Preset target (e.g. from dragging a day onto another). Still previewed and confirmed. */
+  to?: IsoDate;
 }
 
 export function CopySheet({
@@ -31,7 +33,11 @@ export function CopySheet({
   return (
     <Sheet open={request !== null} onClose={onClose} title={title}>
       {request && (
-        <CopyBody key={`${request.mode}-${request.from}`} request={request} onDone={onClose} />
+        <CopyBody
+          key={`${request.mode}-${request.from}-${request.to ?? ''}`}
+          request={request}
+          onDone={onClose}
+        />
       )}
     </Sheet>
   );
@@ -45,7 +51,7 @@ function CopyBody({ request, onDone }: { request: CopyRequest; onDone: () => voi
   const invalidate = useInvalidatePlanner();
   const toast = useToast();
   const days = request.mode === 'week' ? 7 : 1;
-  const [target, setTarget] = useState<IsoDate>(addDays(request.from, days));
+  const [target, setTarget] = useState<IsoDate>(request.to ?? addDays(request.from, days));
   const [preview, setPreview] = useState<DuplicateResult | null>(null);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
@@ -117,7 +123,7 @@ function CopyBody({ request, onDone }: { request: CopyRequest; onDone: () => voi
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-ink-muted">
+      <p className="rounded-2xl bg-cream-100 p-4 text-sm text-ink-muted">
         Copy <strong className="text-ink">{sourceLabel}</strong> (lunch and dinner, with notes).
         Approved meals are never replaced without asking. Planned meals are not copied onto a cook
         holiday.

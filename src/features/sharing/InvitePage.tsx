@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { LogIn, UserPlus } from 'lucide-react';
 import { Alert, Button, Card, Spinner } from '@/components/ui';
 import { BRAND } from '@/app/navigation';
+import { AuthLayout } from '@/components/layout/AuthLayout';
 import { FullPageSpinner } from '@/app/guards/FullPageSpinner';
 import { SetupRequiredPage } from '@/app/guards/SetupRequiredPage';
 import { useAuth } from '@/features/auth/auth-context';
@@ -65,7 +66,7 @@ function InviteRouter({
           </p>
           <Link
             to="/sign-in?next=%2Finvite"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-sage-600 px-4 text-sm font-medium text-white hover:bg-sage-700"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700"
           >
             <LogIn className="size-4" aria-hidden /> Sign in to continue
           </Link>
@@ -78,20 +79,16 @@ function InviteRouter({
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
-  const BrandIcon = BRAND.icon;
   return (
-    <div className="mx-auto w-full max-w-md px-4 py-10">
-      <div className="mb-6 flex items-center gap-2.5">
-        <div className="grid size-9 place-items-center rounded-xl bg-sage-600 text-white">
-          <BrandIcon className="size-5" aria-hidden />
-        </div>
-        <span className="text-lg font-semibold tracking-tight">{BRAND.name}</span>
-      </div>
-      <h1 className="mb-4 flex items-center gap-2 text-2xl font-semibold tracking-tight">
-        <UserPlus className="size-6 text-sage-600" aria-hidden /> Household invite
+    <AuthLayout photo="hero-rotis">
+      <p className="mb-2 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-ink-subtle uppercase">
+        <UserPlus className="size-4 text-brand-600" aria-hidden /> You&rsquo;re invited
+      </p>
+      <h1 className="mb-6 text-[2rem] leading-tight font-extrabold tracking-tight sm:text-4xl">
+        Household <span className="editorial font-normal text-brand-600">invite</span>
       </h1>
-      <Card className="p-5 sm:p-6">{children}</Card>
-    </div>
+      <Card className="p-5 sm:p-7">{children}</Card>
+    </AuthLayout>
   );
 }
 
@@ -117,7 +114,7 @@ function InviteDetails({ token }: { token: string }) {
     return (
       <div className="space-y-4">
         <Alert title="This invite can't be used">{toUserMessage(preview.error)}</Alert>
-        <Link to="/" className="text-sm font-medium text-sage-700 hover:text-sage-800">
+        <Link to="/" className="text-sm font-medium text-brand-700 hover:text-brand-800">
           Go to {BRAND.name}
         </Link>
       </div>

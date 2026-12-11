@@ -277,7 +277,7 @@ function DeductForm({
                   <label className="flex min-w-0 flex-1 items-start gap-3 text-sm">
                     <input
                       type="checkbox"
-                      className="mt-0.5 size-5 accent-sage-600"
+                      className="mt-0.5 size-5 accent-brand-600"
                       checked={s.checked}
                       disabled={blocked || busy}
                       onChange={(e) => update(line.itemId, { checked: e.target.checked })}

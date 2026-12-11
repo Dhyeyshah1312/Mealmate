@@ -3,6 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { ToastProvider } from '@/components/ui';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { HouseholdProvider } from '@/features/household/HouseholdProvider';
+import { MotionProvider } from '@/lib/motion/MotionProvider';
 import { createQueryClient } from '@/lib/queryClient';
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -11,7 +12,9 @@ export function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <HouseholdProvider>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            <MotionProvider>{children}</MotionProvider>
+          </ToastProvider>
         </HouseholdProvider>
       </AuthProvider>
     </QueryClientProvider>

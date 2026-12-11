@@ -291,7 +291,7 @@ function ConfirmForm({
                   <label className="flex items-center gap-3 text-sm">
                     <input
                       type="checkbox"
-                      className="size-5 accent-sage-600"
+                      className="size-5 accent-brand-600"
                       checked={ticked.has(k)}
                       onChange={(e) => {
                         const next = new Set(ticked);

@@ -2,7 +2,9 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import {
   Archive,
+  ArrowRight,
   Check,
+  CircleCheck,
   ListPlus,
   Pencil,
   Plus,
@@ -22,7 +24,7 @@ import {
   Field,
   SelectInput,
   Sheet,
-  Spinner,
+  Skeleton,
   TextInput,
   useToast,
 } from '@/components/ui';
@@ -41,6 +43,8 @@ import {
   useStock,
 } from '@/features/stock/hooks';
 import { formatShortDate } from '@/lib/dates';
+import { heroImage } from '@/lib/media/resolve';
+import { StockThumb } from '@/features/stock/visual';
 import { toUserMessage } from '@/lib/errors';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -63,9 +67,20 @@ export default function ShoppingPage() {
   const failure = shopping.error ?? stock.error;
   return (
     <>
-      <PageHeader title={section.label} description={section.description} />
+      <PageHeader
+        title={section.label}
+        eyebrow="Kitchen · Market run"
+        description={section.description}
+        media={heroImage('hero-produce')}
+      />
       {shopping.isPending || stock.isPending ? (
-        <Spinner label="Loading the shopping list" />
+        <div role="status" aria-label="Loading the shopping list" className="space-y-3">
+          <Skeleton className="h-36 rounded-[var(--radius-card)]" />
+          {Array.from({ length: 4 }, (_, i) => (
+            <Skeleton key={i} className="h-20 rounded-[var(--radius-card)]" />
+          ))}
+          <span className="sr-only">Loading the shopping list</span>
+        </div>
       ) : failure ? (
         <Alert title="Couldn't load the shopping list">{toUserMessage(failure)}</Alert>
       ) : (
@@ -171,9 +186,11 @@ function ShoppingView({ shopping, stock }: { shopping: ShoppingData; stock: Stoc
             ))}
           </SelectInput>
         ) : (
-          <h2 className="text-base font-semibold">{list.name}</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight">{list.name}</h2>
         )}
-        <Badge tone="neutral">{pending.length} to buy</Badge>
+        <Badge tone="ink" className="px-3 py-1 tabular-nums">
+          {pending.length} to buy
+        </Badge>
         {canEdit && (
           <div className="ml-auto flex gap-1">
             <Button
@@ -207,25 +224,34 @@ function ShoppingView({ shopping, stock }: { shopping: ShoppingData; stock: Stoc
       {canEdit && <AddLineForm listId={list.id} stock={stock} />}
 
       {canEdit && suggestions.length > 0 && (
-        <Card>
+        <Card tone="ink" className="overflow-hidden">
           <CardHeader
             icon={<Sparkles className="size-5" aria-hidden />}
             title={`${suggestions.length} low or out of stock`}
             subtitle="Review before adding. Items that haven't been counted are never suggested."
             action={
-              <Button size="sm" onClick={() => setReviewing(true)}>
+              <Button size="sm" variant="lime" onClick={() => setReviewing(true)}>
                 Review
               </Button>
             }
           />
           <CardBody>
-            <p className="text-sm text-ink-muted">
-              {suggestions
-                .slice(0, 6)
-                .map((s) => s.item.name)
-                .join(', ')}
-              {suggestions.length > 6 && ` and ${suggestions.length - 6} more`}
-            </p>
+            <ul className="flex flex-wrap gap-2" aria-label="Low or out of stock">
+              {suggestions.slice(0, 6).map((sg) => (
+                <li
+                  key={sg.item.id}
+                  className="flex items-center gap-2 rounded-full bg-white/[0.08] py-1 pr-3 pl-1 text-sm text-cream-50 ring-1 ring-white/10"
+                >
+                  <StockThumb name={sg.item.name} className="size-7 rounded-full" sizes="28px" />
+                  {sg.item.name}
+                </li>
+              ))}
+              {suggestions.length > 6 && (
+                <li className="self-center text-sm text-ink-300">
+                  and {suggestions.length - 6} more
+                </li>
+              )}
+            </ul>
           </CardBody>
         </Card>
       )}
@@ -237,93 +263,106 @@ function ShoppingView({ shopping, stock }: { shopping: ShoppingData; stock: Stoc
           description="Add items above, or from low-stock suggestions and the planner's ingredient check."
         />
       ) : (
-        <Card>
-          <ul className="divide-y divide-cream-200" data-testid="pending-lines">
-            {pending.map((line) => {
-              const item = line.inventoryItemId ? itemById.get(line.inventoryItemId) : undefined;
-              const unit = line.unitId ? unitById.get(line.unitId) : undefined;
-              const stockUnit = item ? unitById.get(item.stockUnitId) : undefined;
-              return (
-                <li
-                  key={line.id}
-                  className="flex flex-wrap items-center gap-3 px-4 py-3"
-                  data-testid="pending-line"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{nameOf(line)}</span>
-                      {line.quantity !== null && unit && (
-                        <span className="text-sm text-ink">
-                          {formatAmount(line.quantity, unit)}
-                        </span>
-                      )}
-                      {line.source === 'low_stock' && <Badge tone="amber">Low stock</Badge>}
-                      {line.source === 'meal_plan' && (
-                        <Badge tone="info">
-                          Meal plan
-                          {line.requirementFrom &&
-                            ` ${formatShortDate(line.requirementFrom)}${
-                              line.requirementTo && line.requirementTo !== line.requirementFrom
-                                ? `–${formatShortDate(line.requirementTo)}`
-                                : ''
-                            }`}
-                        </Badge>
-                      )}
-                    </div>
-                    <p className="text-xs text-ink-muted">
-                      {item && stockUnit
-                        ? `In stock: ${item.quantity === null ? 'Not counted' : formatAmount(item.quantity, stockUnit)}`
-                        : 'Not a stock item'}
-                      {line.notes && ` · ${line.notes}`}
-                    </p>
+        <ul className="stagger grid gap-2.5 lg:grid-cols-2" data-testid="pending-lines">
+          {pending.map((line) => {
+            const item = line.inventoryItemId ? itemById.get(line.inventoryItemId) : undefined;
+            const unit = line.unitId ? unitById.get(line.unitId) : undefined;
+            const stockUnit = item ? unitById.get(item.stockUnitId) : undefined;
+            const category = item
+              ? stock.categories.find((c) => c.id === item.categoryId)?.name
+              : undefined;
+            return (
+              <li
+                key={line.id}
+                className="group flex items-center gap-3 rounded-[var(--radius-card)] bg-white p-3 shadow-[var(--shadow-card)] ring-1 ring-ink-900/[0.04] transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
+                data-testid="pending-line"
+              >
+                <StockThumb
+                  name={nameOf(line)}
+                  categoryName={category}
+                  className="size-14 sm:size-16"
+                  sizes="64px"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-bold">{nameOf(line)}</span>
+                    {line.quantity !== null && unit && (
+                      <span className="rounded-full bg-cream-100 px-2 py-0.5 text-sm font-semibold tabular-nums">
+                        {formatAmount(line.quantity, unit)}
+                      </span>
+                    )}
+                    {line.source === 'low_stock' && <Badge tone="amber">Low stock</Badge>}
+                    {line.source === 'meal_plan' && (
+                      <Badge tone="info">
+                        Meal plan
+                        {line.requirementFrom &&
+                          ` ${formatShortDate(line.requirementFrom)}${
+                            line.requirementTo && line.requirementTo !== line.requirementFrom
+                              ? `–${formatShortDate(line.requirementTo)}`
+                              : ''
+                          }`}
+                      </Badge>
+                    )}
                   </div>
-                  {canEdit && (
-                    <div className="flex gap-1">
-                      <Button
-                        size="sm"
-                        icon={<Check className="size-4" aria-hidden />}
-                        onClick={() => setBuying(line)}
-                        aria-label={`Bought ${nameOf(line)}`}
-                      >
-                        Bought
-                      </Button>
-                      <button
-                        type="button"
-                        aria-label={`Edit ${nameOf(line)}`}
-                        onClick={() => setEditing(line)}
-                        className="grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-cream-200"
-                      >
-                        <Pencil className="size-4" aria-hidden />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Remove ${nameOf(line)}`}
-                        onClick={() => void remove(line)}
-                        className="grid size-8 place-items-center rounded-lg text-ink-muted hover:bg-cream-200"
-                      >
-                        <Trash2 className="size-4" aria-hidden />
-                      </button>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </Card>
+                  <p className="mt-0.5 truncate text-xs text-ink-muted">
+                    {item && stockUnit
+                      ? `In stock: ${item.quantity === null ? 'Not counted' : formatAmount(item.quantity, stockUnit)}`
+                      : 'Not a stock item'}
+                    {line.notes && ` · ${line.notes}`}
+                  </p>
+                </div>
+                {canEdit && (
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="lime"
+                      className="h-11"
+                      icon={<Check className="size-4" aria-hidden />}
+                      onClick={() => setBuying(line)}
+                      aria-label={`Bought ${nameOf(line)}`}
+                    >
+                      <span className="hidden sm:inline">Bought</span>
+                    </Button>
+                    <button
+                      type="button"
+                      aria-label={`Edit ${nameOf(line)}`}
+                      onClick={() => setEditing(line)}
+                      className="grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-cream-200 hover:text-ink"
+                    >
+                      <Pencil className="size-4" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${nameOf(line)}`}
+                      onClick={() => void remove(line)}
+                      className="grid size-11 place-items-center rounded-full text-ink-muted transition-colors hover:bg-danger-50 hover:text-danger-700"
+                    >
+                      <Trash2 className="size-4" aria-hidden />
+                    </button>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       )}
 
       {purchased.length > 0 && (
         <section aria-labelledby="bought-heading">
-          <h2 id="bought-heading" className="mb-2 text-base font-semibold">
+          <h2 id="bought-heading" className="mb-3 text-xl font-extrabold tracking-tight">
             Recently bought
           </h2>
-          <Card>
+          <Card tone="plain">
             <ul className="divide-y divide-cream-200 text-sm" data-testid="purchased-lines">
               {purchased.map((line) => {
                 const unit = line.purchasedUnitId ? unitById.get(line.purchasedUnitId) : undefined;
                 return (
-                  <li key={line.id} className="flex flex-wrap items-baseline gap-x-2 px-4 py-2.5">
-                    <span className="font-medium text-ink-muted line-through decoration-ink-subtle">
+                  <li
+                    key={line.id}
+                    className="flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 py-3"
+                  >
+                    <CircleCheck className="size-5 shrink-0 text-lime-600" aria-hidden />
+                    <span className="font-semibold text-ink-muted line-through decoration-ink-subtle">
                       {nameOf(line)}
                     </span>
                     {line.purchasedQuantity !== null && unit && (
@@ -344,8 +383,12 @@ function ShoppingView({ shopping, stock }: { shopping: ShoppingData; stock: Stoc
 
       <p className="text-xs text-ink-subtle">
         Bought items are added to{' '}
-        <Link to="/stock" className="underline">
+        <Link
+          to="/stock"
+          className="inline-flex items-center gap-0.5 font-semibold text-ink underline underline-offset-2"
+        >
           Kitchen Stock
+          <ArrowRight className="size-3" aria-hidden />
         </Link>{' '}
         only when you confirm them. Nothing is bought or deducted automatically.
       </p>
@@ -441,10 +484,10 @@ function AddLineForm({ listId, stock }: { listId: string; stock: StockData }) {
   }
 
   return (
-    <Card>
+    <Card tone="peach">
       <form
         onSubmit={submit}
-        className="space-y-3 p-4"
+        className="space-y-3 p-4 sm:p-5"
         noValidate
         aria-label="Add to shopping list"
       >
@@ -500,7 +543,12 @@ function AddLineForm({ listId, stock }: { listId: string; stock: StockData }) {
               />
             )}
           </Field>
-          <Button type="submit" loading={busy} icon={<Plus className="size-4" aria-hidden />}>
+          <Button
+            type="submit"
+            loading={busy}
+            className="h-12"
+            icon={<Plus className="size-4" aria-hidden />}
+          >
             Add
           </Button>
         </div>

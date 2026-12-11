@@ -1,9 +1,12 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
   Archive,
   ArchiveRestore,
+  ArrowRight,
+  CookingPot,
   Minus,
+  PackagePlus,
   Pencil,
   Plus,
   SlidersHorizontal,
@@ -13,13 +16,15 @@ import {
   Alert,
   Badge,
   Button,
+  Skeleton,
   Field,
   SelectInput,
   Sheet,
   TextInput,
   useToast,
 } from '@/components/ui';
-import { expiryText, itemStatus, STOCK_STATUS_INFO } from '@/domain/stock/status';
+import { expiryText, itemStatus } from '@/domain/stock/status';
+import { cn } from '@/lib/cn';
 import {
   autoConvertible,
   formatAmount,
@@ -46,6 +51,7 @@ import {
   type StockTransaction,
 } from './api';
 import { useExpiryWarningDays, useHouseholdToday, useInvalidateStock } from './hooks';
+import { LevelMeter, StatusBadge, StockThumb } from './visual';
 
 const dateTime = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric',
@@ -129,37 +135,48 @@ function Detail({
   return (
     <Sheet open onClose={onClose} title={item.name} description={category?.name}>
       <div className="space-y-5 pb-2">
-        <div className="flex flex-wrap items-center gap-2">
-          {status.flags.map((f) => (
-            <Badge key={f} tone={STOCK_STATUS_INFO[f].tone}>
-              {STOCK_STATUS_INFO[f].label}
-            </Badge>
-          ))}
-          {item.isArchived && <Badge>Archived</Badge>}
+        <div className="flex items-center gap-4 rounded-[var(--radius-card)] bg-white p-3 ring-1 ring-cream-300/60">
+          <StockThumb
+            name={item.name}
+            categoryName={category?.name}
+            className="size-24 rounded-[1.25rem]"
+            sizes="96px"
+          />
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {status.flags.map((f) => (
+                <StatusBadge key={f} status={f} />
+              ))}
+              {item.isArchived && <Badge>Archived</Badge>}
+            </div>
+            <LevelMeter
+              quantity={item.quantity}
+              minThreshold={item.minThreshold}
+              level={status.level}
+            />
+          </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          <dt className="text-ink-muted">Recorded</dt>
-          <dd className="font-medium" data-testid="detail-quantity">
-            {item.quantity === null ? 'Not counted' : formatAmount(item.quantity, stockUnit)}
-          </dd>
-          <dt className="text-ink-muted">Low at</dt>
-          <dd>{item.minThreshold === null ? '—' : formatAmount(item.minThreshold, stockUnit)}</dd>
-          <dt className="text-ink-muted">Usually buy</dt>
-          <dd>
+        <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+          <Fact label="Recorded" strong>
+            <span data-testid="detail-quantity">
+              {item.quantity === null ? 'Not counted' : formatAmount(item.quantity, stockUnit)}
+            </span>
+          </Fact>
+          <Fact label="Low at">
+            {item.minThreshold === null ? '—' : formatAmount(item.minThreshold, stockUnit)}
+          </Fact>
+          <Fact label="Usually buy">
             {item.reorderQuantity === null ? '—' : formatAmount(item.reorderQuantity, stockUnit)}
-          </dd>
-          <dt className="text-ink-muted">Expiry</dt>
-          <dd>
+          </Fact>
+          <Fact label="Expiry" className="col-span-2 sm:col-span-2">
             {item.expiryDate ? `${item.expiryDate} · ${expiryText(status.daysLeft!)}` : 'No date'}
-          </dd>
-          <dt className="text-ink-muted">Stored in</dt>
-          <dd>{location?.name ?? '—'}</dd>
+          </Fact>
+          <Fact label="Stored in">{location?.name ?? '—'}</Fact>
           {item.notes && (
-            <>
-              <dt className="text-ink-muted">Notes</dt>
-              <dd className="whitespace-pre-line">{item.notes}</dd>
-            </>
+            <Fact label="Notes" className="col-span-2 sm:col-span-3">
+              <span className="whitespace-pre-line">{item.notes}</span>
+            </Fact>
           )}
         </dl>
 
@@ -167,6 +184,7 @@ function Detail({
           <div className="flex flex-wrap gap-2">
             <Button
               size="sm"
+              variant="lime"
               icon={<Plus className="size-4" aria-hidden />}
               onClick={() => onAction(item, 'add')}
             >
@@ -317,7 +335,7 @@ function ConversionsSection({
                 {canManage && (
                   <button
                     type="button"
-                    className="ml-auto grid size-8 place-items-center rounded-full text-ink-muted hover:bg-cream-200"
+                    className="ml-auto grid size-10 place-items-center rounded-full text-ink-muted hover:bg-cream-200"
                     aria-label={`Remove ${u.name} conversion`}
                     onClick={() => void remove(c.unitId)}
                   >
@@ -424,7 +442,7 @@ function UnitChangeSection({
     );
   }
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-xl bg-cream-100 p-3" noValidate>
+    <form onSubmit={submit} className="space-y-3 rounded-2xl bg-cream-100 p-4" noValidate>
       <Field label="New stock unit" error={!needsRecount ? error : undefined}>
         {(props) => (
           <SelectInput {...props} value={unitId} onChange={(e) => setUnitId(e.target.value)}>
@@ -475,6 +493,37 @@ function UnitChangeSection({
   );
 }
 
+function Fact({
+  label,
+  children,
+  strong = false,
+  className,
+}: {
+  label: string;
+  children: ReactNode;
+  strong?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={cn('rounded-2xl bg-cream-100 px-3.5 py-2.5', className)}>
+      <dt className="text-[11px] font-semibold tracking-wide text-ink-subtle uppercase">{label}</dt>
+      <dd
+        className={cn('mt-0.5', strong ? 'text-lg font-extrabold tabular-nums' : 'font-semibold')}
+      >
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+function transactionIcon(t: StockTransaction) {
+  if (t.reason === 'purchase') return { Icon: PackagePlus, cls: 'bg-lime-300 text-ink-950' };
+  if (t.reason === 'cooking') return { Icon: CookingPot, cls: 'bg-brand-500 text-ink-950' };
+  if (t.type === 'add') return { Icon: Plus, cls: 'bg-lime-200 text-lime-800' };
+  if (t.type === 'consume') return { Icon: Minus, cls: 'bg-peach-200 text-peach-700' };
+  return { Icon: SlidersHorizontal, cls: 'bg-cream-300 text-ink' };
+}
+
 function describeTransaction(t: StockTransaction, unitById: Map<string, Unit>): string {
   const stock = unitById.get(t.stockUnitId);
   const entered = t.unitEnteredId ? unitById.get(t.unitEnteredId) : undefined;
@@ -514,37 +563,54 @@ function HistorySection({
 
   return (
     <section aria-labelledby="history-heading" className="space-y-2">
-      <h3 id="history-heading" className="text-sm font-semibold">
+      <h3 id="history-heading" className="text-base font-bold">
         Recent changes
       </h3>
       {history.isPending ? (
-        <p className="text-sm text-ink-subtle">Loading…</p>
+        <div role="status" aria-label="Loading history" className="space-y-2">
+          <Skeleton className="h-14" />
+          <Skeleton className="h-14" />
+        </div>
       ) : history.error ? (
         <Alert>{toUserMessage(history.error)}</Alert>
       ) : history.data.length === 0 ? (
         <p className="text-sm text-ink-subtle">No changes recorded yet.</p>
       ) : (
-        <ol className="divide-y divide-cream-200 text-sm" data-testid="stock-history">
+        <ol className="relative space-y-1 text-sm" data-testid="stock-history">
+          <span className="absolute top-3 bottom-3 left-[17px] w-px bg-cream-300" aria-hidden />
           {history.data.map((t) => {
             const stock = unitById.get(t.stockUnitId);
+            const { Icon, cls } = transactionIcon(t);
             return (
-              <li key={t.id} className="py-2">
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-medium">{describeTransaction(t, unitById)}</span>
-                  {stock && (
-                    <span className="text-ink-muted">
-                      {t.quantityBefore === null
-                        ? 'Not counted'
-                        : formatAmount(t.quantityBefore, stock)}{' '}
-                      → {formatAmount(t.quantityAfter, stock)}
-                    </span>
+              <li key={t.id} className="relative flex gap-3 py-2">
+                <span
+                  className={cn(
+                    'relative grid size-9 shrink-0 place-items-center rounded-full ring-4 ring-cream-50',
+                    cls,
                   )}
+                  aria-hidden
+                >
+                  <Icon className="size-4" />
+                </span>
+                <div className="min-w-0 flex-1 rounded-2xl bg-white px-3.5 py-2.5 ring-1 ring-cream-300/60">
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-bold">{describeTransaction(t, unitById)}</span>
+                    {stock && (
+                      <span className="inline-flex items-center gap-1 text-ink-muted tabular-nums">
+                        {t.quantityBefore === null
+                          ? 'Not counted'
+                          : formatAmount(t.quantityBefore, stock)}{' '}
+                        <ArrowRight className="size-3" aria-hidden />
+                        <span className="sr-only">→</span> {formatAmount(t.quantityAfter, stock)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 text-xs text-ink-muted">
+                    {nameOf(t.createdBy)} · {dateTime.format(new Date(t.createdAt))}
+                    {t.expiryDateSet && ` · expiry ${t.expiryDateSet}`}
+                  </div>
+                  {t.note && <p className="mt-1 text-xs text-ink-muted italic">“{t.note}”</p>}
                 </div>
-                <div className="text-xs text-ink-muted">
-                  {nameOf(t.createdBy)} · {dateTime.format(new Date(t.createdAt))}
-                  {t.expiryDateSet && ` · expiry ${t.expiryDateSet}`}
-                </div>
-                {t.note && <p className="text-xs text-ink-muted">“{t.note}”</p>}
               </li>
             );
           })}

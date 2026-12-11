@@ -18,7 +18,7 @@ export function Alert({
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       className={cn(
-        'flex items-start gap-2.5 rounded-xl p-3 text-sm',
+        'flex items-start gap-2.5 rounded-2xl p-3.5 text-sm',
         tone === 'error' ? 'bg-danger-50 text-danger-700' : 'bg-info-50 text-info-700',
         className,
       )}

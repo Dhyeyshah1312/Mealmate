@@ -234,7 +234,7 @@ function PurchaseForm({
           </Field>
         )}
         {isCustom && mode === 'create' && (
-          <div className="space-y-3 rounded-xl bg-cream-100 p-3">
+          <div className="space-y-3 rounded-2xl bg-cream-100 p-4">
             <Field label="Stock item name">
               {(props) => (
                 <TextInput
@@ -327,12 +327,15 @@ function PurchaseForm({
 
         {updatesStock && quantity !== null && inStock !== null && stockUnit && (
           <p
-            className="flex flex-wrap items-center gap-2 rounded-xl bg-cream-100 px-3 py-2 text-sm"
+            className="flex flex-wrap items-center gap-2.5 rounded-2xl bg-ink-900 px-4 py-3 text-sm text-ink-300"
             data-testid="purchase-preview"
           >
             <span>{before === null ? 'Not counted' : formatAmount(before, stockUnit)}</span>
-            <ArrowRight className="size-4 text-ink-subtle" aria-hidden />
-            <span className="font-semibold">
+            <ArrowRight className="size-4 text-brand-400" aria-hidden />
+            <span
+              key={inStock}
+              className="animate-rise rounded-full bg-lime-300 px-2.5 py-0.5 text-base font-extrabold text-ink-950 tabular-nums"
+            >
               {formatAmount(round3((before ?? 0) + inStock), stockUnit)}
             </span>
           </p>

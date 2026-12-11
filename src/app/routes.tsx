@@ -5,13 +5,13 @@ import { RequireAuth } from './guards/RequireAuth';
 import { RequireHousehold } from './guards/RequireHousehold';
 import { RootLayout } from './guards/RootLayout';
 import { RouteError } from './pages/RouteError';
-
-const SignInPage = lazy(() => import('@/features/auth/SignInPage'));
+import SignInPage from '@/features/auth/SignInPage';
 const OnboardingPage = lazy(() => import('@/features/household/OnboardingPage'));
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage'));
 const CalendarPage = lazy(() => import('@/features/calendar/CalendarPage'));
 const PlannerPage = lazy(() => import('@/features/planner/PlannerPage'));
 const InventoryPage = lazy(() => import('@/features/inventory/InventoryPage'));
+const DishDetailPage = lazy(() => import('@/features/inventory/DishDetailPage'));
 const StockPage = lazy(() => import('@/features/stock/StockPage'));
 const ShoppingPage = lazy(() => import('@/features/shopping/ShoppingPage'));
 const SuggestionsPage = lazy(() => import('@/features/suggestions/SuggestionsPage'));
@@ -49,6 +49,7 @@ export const routes: RouteObject[] = [
                       { path: 'calendar', element: <CalendarPage /> },
                       { path: 'planner', element: <PlannerPage /> },
                       { path: 'inventory', element: <InventoryPage /> },
+                      { path: 'inventory/:dishId', element: <DishDetailPage /> },
                       { path: 'stock', element: <StockPage /> },
                       { path: 'shopping', element: <ShoppingPage /> },
                       { path: 'suggestions', element: <SuggestionsPage /> },

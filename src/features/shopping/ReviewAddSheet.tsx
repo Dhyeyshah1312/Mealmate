@@ -6,6 +6,7 @@ import { toUserMessage } from '@/lib/errors';
 import { CheckCheck } from 'lucide-react';
 import { addShoppingItems, type LineSource, type ShoppingList } from './api';
 import { useInvalidateShopping } from './hooks';
+import { StockThumb } from '@/features/stock/visual';
 
 export interface ReviewRow {
   itemId: string;
@@ -159,20 +160,26 @@ function Review({
               </SelectInput>
             </label>
           )}
-          <ul className="divide-y divide-cream-200" data-testid="review-rows">
+          <ul className="space-y-2" data-testid="review-rows">
             {rows.map((r) => {
               const on = selected.has(r.itemId);
               return (
-                <li key={r.itemId} className="flex flex-wrap items-center gap-3 py-2.5">
-                  <label className="flex min-w-0 flex-1 items-start gap-3 text-sm">
+                <li
+                  key={r.itemId}
+                  className={`flex flex-wrap items-center gap-3 rounded-2xl p-2.5 ring-1 transition-colors duration-200 ${
+                    on ? 'bg-white ring-ink-900/10' : 'bg-cream-100 ring-transparent'
+                  }`}
+                >
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-sm">
                     <input
                       type="checkbox"
-                      className="mt-0.5 size-5 accent-sage-600"
+                      className="size-5 shrink-0 accent-ink-900"
                       checked={on}
                       onChange={(e) => toggle(r.itemId, e.target.checked)}
                     />
+                    <StockThumb name={r.name} className="size-11 rounded-xl" sizes="44px" />
                     <span className="min-w-0">
-                      <span className="font-medium">{r.name}</span>
+                      <span className="font-bold">{r.name}</span>
                       {r.detail && <span className="block text-xs text-ink-muted">{r.detail}</span>}
                     </span>
                   </label>
@@ -181,7 +188,7 @@ function Review({
                       aria-label={`Quantity of ${r.name}`}
                       inputMode="decimal"
                       placeholder="Qty"
-                      className="h-9 w-20"
+                      className="h-11 w-20"
                       disabled={!on}
                       aria-invalid={errors[r.itemId] ? true : undefined}
                       value={amounts[r.itemId] ?? ''}

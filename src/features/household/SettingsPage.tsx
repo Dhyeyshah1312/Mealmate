@@ -36,6 +36,7 @@ import { toFormValues } from './schema';
 import { householdKeys } from './keys';
 import { HouseholdSwitcher } from './HouseholdSwitcher';
 import { useCurrentHousehold } from './household-context';
+import { PhotoCreditsCard } from './PhotoCreditsCard';
 
 function ProfileCard() {
   const user = useUser();
@@ -142,7 +143,7 @@ function HouseholdCard() {
         <div className="border-t border-cream-200 pt-4">
           <Link
             to="/onboarding"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-sage-700 hover:text-sage-800"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-800"
           >
             <Plus className="size-4" aria-hidden /> Create another household
           </Link>
@@ -194,7 +195,7 @@ function CataloguePermissionsCard() {
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 accent-sage-600"
+            className="mt-0.5 size-5 accent-brand-600"
             checked={enabled}
             disabled={!isAdmin || busy || prefs.isPending}
             onChange={(e) => void toggle(e.target.checked)}
@@ -280,7 +281,7 @@ function StockPreferencesCard() {
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 accent-sage-600"
+            className="mt-0.5 size-5 accent-brand-600"
             checked={membersCanEdit}
             disabled={!isAdmin || busy || prefs.isPending}
             onChange={(e) => void toggle(e.target.checked)}
@@ -296,7 +297,7 @@ function StockPreferencesCard() {
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 accent-sage-600"
+            className="mt-0.5 size-5 accent-brand-600"
             checked={offerDeduction}
             disabled={!isAdmin || busy || prefs.isPending}
             onChange={(e) => void toggleOffer(e.target.checked)}
@@ -341,7 +342,11 @@ function StockPreferencesCard() {
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title={SECTIONS.settings.label} description={SECTIONS.settings.description} />
+      <PageHeader
+        title={SECTIONS.settings.label}
+        description={SECTIONS.settings.description}
+        eyebrow="Your home"
+      />
       <div className="space-y-4">
         <HouseholdCard />
         <MembersCard />
@@ -353,6 +358,7 @@ export default function SettingsPage() {
         <CalendarSettingsCard />
         <InstallAppCard />
         <ProfileCard />
+        <PhotoCreditsCard />
       </div>
     </>
   );

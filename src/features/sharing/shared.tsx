@@ -31,11 +31,11 @@ export function OneTimeLink({
 
   return (
     <div
-      className="space-y-3 rounded-xl border border-sage-200 bg-sage-50 p-3"
+      className="space-y-3 rounded-xl border border-brand-200 bg-brand-50 p-3"
       role="region"
       aria-label={title}
     >
-      <p className="text-sm font-medium text-sage-800">{title}</p>
+      <p className="text-sm font-medium text-brand-800">{title}</p>
       <input
         readOnly
         value={url}

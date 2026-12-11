@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Plus, Search, Star, X } from 'lucide-react';
+import { Check, Plus, Search, Star, X } from 'lucide-react';
 import { Button, Chip, SegmentedControl, TextInput } from '@/components/ui';
 import {
   chooseLunchCategory,
@@ -9,8 +9,22 @@ import {
   type PlanItem,
 } from '@/domain/meals';
 import { normalise, type Catalogue, type Dish } from '@/features/inventory/catalogue';
+import { FoodImage } from '@/components/media/FoodImage';
 import { cn } from '@/lib/cn';
 import type { DishIndex } from './hooks';
+import { dishPhoto } from './media';
+
+/** Tiny round dish photo used inside chips (decorative; the chip text names the dish). */
+function ChipPhoto({ dishId, name, index }: { dishId: string; name: string; index: DishIndex }) {
+  return (
+    <FoodImage
+      mediaKey={dishPhoto(dishId, index)}
+      label={name}
+      sizes="48px"
+      className="-ml-2 size-6 shrink-0 rounded-full text-[6px] ring-2 ring-white"
+    />
+  );
+}
 
 /** Active dishes of the given categories, favourites first, then by name. Keeps `keep` visible. */
 function pickable(catalogue: Catalogue, categoryIds: Set<string>, keep: string[] = []): Dish[] {
@@ -79,7 +93,7 @@ export function LunchPicker({
           <div
             role="radiogroup"
             aria-label="Main dish"
-            className="grid grid-cols-2 gap-2 sm:grid-cols-3"
+            className="stagger grid grid-cols-2 gap-2.5 sm:grid-cols-3"
           >
             {mains.map((d) => {
               const checked = value.primaryId === d.id;
@@ -87,26 +101,54 @@ export function LunchPicker({
                 <label
                   key={d.id}
                   className={cn(
-                    'flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm transition-colors',
+                    'group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl bg-white text-sm ring-1 transition-all duration-300',
+                    'focus-within:ring-2 focus-within:ring-ink-900 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]',
                     checked
-                      ? 'border-sage-500 bg-sage-50 font-medium text-sage-800'
-                      : 'border-cream-300 bg-white hover:border-sage-300',
+                      ? 'shadow-[var(--shadow-glow-lime)] ring-2 ring-ink-900'
+                      : 'ring-cream-300/80',
                   )}
                 >
+                  <FoodImage
+                    mediaKey={dishPhoto(d.id, index)}
+                    label={d.name}
+                    zoom
+                    sizes="(min-width: 640px) 200px, 45vw"
+                    className="aspect-[4/3] w-full"
+                  />
+                  {/* A real radio (keyboard + screen readers), styled as a corner check. */}
                   <input
                     type="radio"
                     name={radioName}
-                    className="size-4 accent-sage-600"
+                    className={cn(
+                      'absolute top-2 right-2 size-6 cursor-pointer appearance-none rounded-full border-2 border-white bg-ink-950/35 backdrop-blur transition-colors',
+                      'checked:border-ink-900 checked:bg-lime-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+                    )}
                     checked={checked}
                     onChange={() => onChange(chooseLunchPrimary(value, d.id, index.categoryOf))}
                   />
-                  <span className="min-w-0 flex-1 truncate">{d.name}</span>
-                  {catalogue.favouriteIds.has(d.id) && (
-                    <Star
-                      className="size-3.5 shrink-0 fill-amber-400 text-amber-500"
-                      aria-label="Favourite"
+                  {checked && (
+                    <Check
+                      className="pointer-events-none absolute top-[0.8rem] right-[0.8rem] size-3.5 text-ink-950"
+                      strokeWidth={3}
+                      aria-hidden
                     />
                   )}
+                  <span className="flex min-h-11 items-center gap-1.5 px-3 py-2">
+                    <span
+                      className={cn(
+                        'min-w-0 flex-1 truncate',
+                        checked ? 'font-bold text-ink' : 'font-semibold text-ink',
+                      )}
+                    >
+                      {d.name}
+                    </span>
+                    {catalogue.favouriteIds.has(d.id) && (
+                      <Star
+                        className="size-3.5 shrink-0 fill-brand-500 text-brand-500"
+                        aria-label="Favourite"
+                      />
+                    )}
+                  </span>
                 </label>
               );
             })}
@@ -115,7 +157,7 @@ export function LunchPicker({
         {value.primaryId && (
           <button
             type="button"
-            className="text-sm text-ink-muted underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline"
             onClick={() => onChange(chooseLunchPrimary(value, null, index.categoryOf))}
           >
             Clear main dish
@@ -135,6 +177,8 @@ export function LunchPicker({
             {sides.map((d) => (
               <Chip
                 key={d.id}
+                className="pl-2.5"
+                icon={<ChipPhoto dishId={d.id} name={d.name} index={index} />}
                 selected={value.accompanimentIds.includes(d.id)}
                 onSelectedChange={(on) => onChange(toggleAccompaniment(value, d.id, on))}
               >
@@ -216,14 +260,24 @@ export function DinnerPicker({
               return (
                 <li
                   key={`${item.dish_id ?? item.custom_name}-${i}`}
-                  className="inline-flex h-9 items-center gap-1 rounded-full bg-sage-100 pr-1 pl-3.5 text-sm font-medium text-sage-800"
+                  className="inline-flex h-10 animate-[rise_380ms_var(--ease-out-expo)_both] items-center gap-1.5 rounded-full bg-ink-900 pr-1 pl-1.5 text-sm font-semibold text-cream-50"
                 >
+                  {item.dish_id ? (
+                    <FoodImage
+                      mediaKey={dishPhoto(item.dish_id, index)}
+                      label={name ?? ''}
+                      sizes="56px"
+                      className="size-7 shrink-0 rounded-full text-[7px]"
+                    />
+                  ) : (
+                    <span className="size-1.5" aria-hidden />
+                  )}
                   {name}
                   {!item.dish_id && <span className="text-xs font-normal">(custom)</span>}
                   <button
                     type="button"
                     aria-label={`Remove ${name}`}
-                    className="grid size-7 place-items-center rounded-full hover:bg-sage-200"
+                    className="grid size-8 place-items-center rounded-full text-ink-300 hover:bg-white/15 hover:text-white"
                     onClick={() => onChange(value.filter((_, j) => j !== i))}
                   >
                     <X className="size-3.5" aria-hidden />
@@ -237,14 +291,14 @@ export function DinnerPicker({
 
       <div className="relative">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-subtle"
+          className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-ink-subtle"
           aria-hidden
         />
         <TextInput
           type="search"
           aria-label="Find a dinner dish"
           placeholder="Find a dinner dish"
-          className="pl-10"
+          className="pl-11"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -257,13 +311,15 @@ export function DinnerPicker({
         if (dishes.length === 0) return null;
         return (
           <div key={c.id} className="space-y-2">
-            <h4 className="text-xs font-semibold tracking-wide text-ink-subtle uppercase">
+            <h4 className="text-[11px] font-bold tracking-[0.16em] text-ink-subtle uppercase">
               {c.name}
             </h4>
             <div className="flex flex-wrap gap-2">
               {dishes.map((d) => (
                 <Chip
                   key={d.id}
+                  className="pl-2.5"
+                  icon={<ChipPhoto dishId={d.id} name={d.name} index={index} />}
                   selected={selectedIds.includes(d.id)}
                   onSelectedChange={(on) => toggle(d.id, on)}
                 >

@@ -189,7 +189,7 @@ function Bar({ label, count, max }: { label: string; count: number; max: number 
       </div>
       <div className="mt-1 h-1.5 rounded-full bg-cream-200" aria-hidden>
         <div
-          className="h-1.5 rounded-full bg-sage-500"
+          className="h-1.5 rounded-full bg-brand-500"
           style={{ width: `${max ? Math.max(6, (count / max) * 100) : 0}%` }}
         />
       </div>

@@ -8,9 +8,9 @@ interface ToastItem extends ToastInput {
 }
 
 const icons: Record<ToastTone, ReactNode> = {
-  success: <CheckCircle2 className="size-5 text-sage-600" aria-hidden />,
-  error: <TriangleAlert className="size-5 text-danger-500" aria-hidden />,
-  info: <Info className="size-5 text-info-700" aria-hidden />,
+  success: <CheckCircle2 className="size-5 text-lime-300" aria-hidden />,
+  error: <TriangleAlert className="size-5 text-brand-400" aria-hidden />,
+  info: <Info className="size-5 text-peach-300" aria-hidden />,
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -44,20 +44,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              'pointer-events-auto flex w-full max-w-sm animate-sheet-up items-start gap-3 rounded-2xl bg-white p-4 shadow-[var(--shadow-raised)]',
+              'pointer-events-auto flex w-full max-w-sm animate-sheet-up items-start gap-3 rounded-3xl bg-ink-900 p-4 text-cream-50 shadow-[var(--shadow-raised)] ring-1 ring-white/10',
             )}
           >
             {icons[toast.tone ?? 'info']}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-ink">{toast.title}</p>
+              <p className="text-sm font-semibold text-cream-50">{toast.title}</p>
               {toast.description && (
-                <p className="mt-0.5 text-sm text-ink-muted">{toast.description}</p>
+                <p className="mt-0.5 text-sm text-ink-300">{toast.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
-              className="text-ink-subtle hover:text-ink"
+              className="text-ink-300 hover:text-white"
               aria-label="Dismiss notification"
             >
               <X className="size-4" aria-hidden />

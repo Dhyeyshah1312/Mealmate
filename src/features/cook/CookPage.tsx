@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ChefHat, KeyRound, LogOut, RefreshCw, Sun, Moon } from 'lucide-react';
+import { FoodImage } from '@/components/media/FoodImage';
 import { Alert, Button, Card, Spinner, TextInput } from '@/components/ui';
+import { dishImage } from '@/lib/media/resolve';
 import { SetupRequiredPage } from '@/app/guards/SetupRequiredPage';
 import { OfflineBanner } from '@/components/pwa/OfflineBanner';
 import { tokenFromHash } from '@/features/sharing/api';
@@ -123,13 +125,16 @@ function CookView() {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-cream-50">
-      <div className="mx-auto w-full max-w-xl px-4 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-        <header className="mb-5 flex items-center gap-2.5">
-          <div className="grid size-10 place-items-center rounded-xl bg-sage-600 text-white">
+    <div className="min-h-dvh bg-cream-100">
+      <div className="surface-ink h-40 rounded-b-[2.5rem] sm:h-44" aria-hidden />
+      <div className="mx-auto -mt-36 w-full max-w-xl px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:-mt-40">
+        <header className="mb-6 flex items-center gap-3 pt-[env(safe-area-inset-top)] text-cream-50">
+          <div className="grid size-11 place-items-center rounded-full bg-brand-500 text-ink-950 shadow-[0_6px_18px_-6px_rgb(241_91_69/0.8)]">
             <ChefHat className="size-6" aria-hidden />
           </div>
-          <span className="text-xl font-semibold tracking-tight">Cook View</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">
+            Cook <span className="editorial font-normal text-lime-300">View</span>
+          </span>
         </header>
         <OfflineBanner className="mb-4" />
 
@@ -186,10 +191,10 @@ function PinForm({
     if (/^[0-9]{4,8}$/.test(pin)) onSubmit(pin);
   }
   return (
-    <Card className="p-5">
+    <Card className="p-6">
       <form onSubmit={submit} className="space-y-4" noValidate>
-        <label htmlFor="cook-pin" className="flex items-center gap-2 text-lg font-semibold">
-          <KeyRound className="size-5 text-sage-600" aria-hidden /> Enter the PIN
+        <label htmlFor="cook-pin" className="flex items-center gap-2 text-xl font-extrabold">
+          <KeyRound className="size-5 text-brand-600" aria-hidden /> Enter the PIN
         </label>
         <TextInput
           id="cook-pin"
@@ -198,7 +203,7 @@ function PinForm({
           autoComplete="one-time-code"
           maxLength={8}
           autoFocus
-          className="h-14 text-center text-2xl tracking-[0.4em]"
+          className="h-16 text-center font-display text-3xl font-bold tracking-[0.4em]"
           onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
           aria-describedby={attemptsLeft !== undefined ? 'cook-pin-error' : undefined}
         />
@@ -327,16 +332,18 @@ function MenuScreen({
   }).format(updatedAt);
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{data.household_name}</h1>
-        <p className="text-sm text-ink-muted">Read-only menu · {data.label}</p>
+    <div className="space-y-6">
+      <div className="text-cream-50">
+        <h1 className="text-[2rem] leading-tight font-extrabold tracking-tight">
+          {data.household_name}
+        </h1>
+        <p className="text-sm text-ink-300">Read-only menu · {data.label}</p>
       </div>
       {menu.error && <Alert>Couldn’t refresh. Showing the menu from {updated}.</Alert>}
       {data.days.map((day) => (
         <DayCard key={day.date} day={day} today={data.today} />
       ))}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-200 pt-4 text-sm text-ink-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-300 pt-4 text-sm text-ink-muted">
         <span>Updated {updated}</span>
         <span className="flex gap-1">
           <Button
@@ -364,9 +371,9 @@ function MenuScreen({
 
 function DayCard({ day, today }: { day: CookDay; today: string }) {
   return (
-    <section aria-label={formatDay(day.date, today)}>
-      <h2 className="mb-2 text-lg font-semibold">{formatDay(day.date, today)}</h2>
-      <div className="space-y-3">
+    <section aria-label={formatDay(day.date, today)} className="page-enter">
+      <h2 className="mb-3 text-xl font-extrabold tracking-tight">{formatDay(day.date, today)}</h2>
+      <div className="space-y-4">
         {day.meals.map((meal) => (
           <MealCard key={meal.slot} meal={meal} />
         ))}
@@ -381,59 +388,72 @@ function MealCard({ meal }: { meal: CookMeal }) {
   const main = meal.items.filter((i) => i.role === 'primary');
   const sides = meal.items.filter((i) => i.role === 'accompaniment');
   const dinner = meal.items.filter((i) => i.role === 'dinner_dish');
+  const lead = cooking ? [...main, ...dinner, ...sides][0] : undefined;
   return (
-    <Card className="p-4">
-      <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold tracking-wide text-ink-muted uppercase">
-        <Icon className="size-4" aria-hidden />
-        {meal.slot === 'lunch' ? 'Lunch' : 'Dinner'}
-        {meal.status === 'special' && (
-          <span className="rounded-full bg-plum-50 px-2 py-0.5 text-xs text-plum-700 normal-case">
-            Special
+    <Card className="overflow-hidden">
+      {lead && (
+        <FoodImage
+          mediaKey={dishImage({ name: lead.name })}
+          label={lead.name}
+          sizes="(min-width: 640px) 560px, 100vw"
+          className="h-36 sm:h-44"
+        />
+      )}
+      <div className="p-5">
+        <h3 className="mb-2.5 flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">
+          <span className="grid size-7 place-items-center rounded-full bg-ink-900 text-lime-300">
+            <Icon className="size-4" aria-hidden />
           </span>
-        )}
-      </h3>
-      {cooking ? (
-        meal.items.length === 0 ? (
-          <p className="text-lg">No dishes listed</p>
+          {meal.slot === 'lunch' ? 'Lunch' : 'Dinner'}
+          {meal.status === 'special' && (
+            <span className="rounded-full bg-plum-50 px-2 py-0.5 text-xs text-plum-700 normal-case">
+              Special
+            </span>
+          )}
+        </h3>
+        {cooking ? (
+          meal.items.length === 0 ? (
+            <p className="text-lg">No dishes listed</p>
+          ) : (
+            <ul className="space-y-2">
+              {[...main, ...dinner].map((i, n) => (
+                <Dish key={`m${n}`} name={i.name} notes={i.prep_notes} strong />
+              ))}
+              {sides.length > 0 && (
+                <li className="text-lg">
+                  <span className="text-ink-muted">With </span>
+                  {sides.map((s) => s.name).join(', ')}
+                  {sides.some((s) => s.prep_notes) && (
+                    <ul className="mt-1 space-y-1">
+                      {sides
+                        .filter((s) => s.prep_notes)
+                        .map((s, n) => (
+                          <li key={n} className="text-sm text-ink-muted">
+                            {s.name}: {s.prep_notes}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </li>
+              )}
+            </ul>
+          )
         ) : (
-          <ul className="space-y-2">
-            {[...main, ...dinner].map((i, n) => (
-              <Dish key={`m${n}`} name={i.name} notes={i.prep_notes} strong />
-            ))}
-            {sides.length > 0 && (
-              <li className="text-lg">
-                <span className="text-ink-muted">With </span>
-                {sides.map((s) => s.name).join(', ')}
-                {sides.some((s) => s.prep_notes) && (
-                  <ul className="mt-1 space-y-1">
-                    {sides
-                      .filter((s) => s.prep_notes)
-                      .map((s, n) => (
-                        <li key={n} className="text-sm text-ink-muted">
-                          {s.name}: {s.prep_notes}
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </li>
-            )}
-          </ul>
-        )
-      ) : (
-        <p
-          className={
-            meal.status === 'cook_holiday' ? 'text-xl font-semibold text-saffron-700' : 'text-lg'
-          }
-        >
-          {STATUS_TEXT[meal.status as keyof typeof STATUS_TEXT]}
-        </p>
-      )}
-      {meal.notes && (
-        <p className="mt-3 rounded-lg bg-saffron-50 px-3 py-2 text-base text-saffron-800">
-          <span className="font-medium">Note: </span>
-          {meal.notes}
-        </p>
-      )}
+          <p
+            className={
+              meal.status === 'cook_holiday' ? 'text-2xl font-extrabold text-plum-700' : 'text-lg'
+            }
+          >
+            {STATUS_TEXT[meal.status as keyof typeof STATUS_TEXT]}
+          </p>
+        )}
+        {meal.notes && (
+          <p className="mt-3 rounded-2xl bg-peach-100 px-4 py-3 text-base text-peach-700">
+            <span className="font-bold">Note: </span>
+            {meal.notes}
+          </p>
+        )}
+      </div>
     </Card>
   );
 }
@@ -441,7 +461,9 @@ function MealCard({ meal }: { meal: CookMeal }) {
 function Dish({ name, notes, strong }: { name: string; notes: string | null; strong?: boolean }) {
   return (
     <li>
-      <span className={strong ? 'text-xl font-semibold' : 'text-lg'}>{name}</span>
+      <span className={strong ? 'font-display text-2xl font-extrabold tracking-tight' : 'text-lg'}>
+        {name}
+      </span>
       {notes && <p className="text-sm whitespace-pre-line text-ink-muted">{notes}</p>}
     </li>
   );

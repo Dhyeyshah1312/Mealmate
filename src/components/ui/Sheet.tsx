@@ -76,7 +76,7 @@ export function Sheet({
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 animate-fade-in bg-ink/30 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade-in bg-ink-950/45 backdrop-blur-[6px]"
         aria-hidden
         onClick={onClose}
         data-testid="sheet-backdrop"
@@ -89,15 +89,15 @@ export function Sheet({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative max-h-[88dvh] w-full animate-sheet-up overflow-y-auto bg-cream-50 shadow-[var(--shadow-raised)]',
-          'rounded-t-3xl pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-3xl sm:pb-5',
+          'relative max-h-[90dvh] w-full animate-sheet-up overflow-y-auto overscroll-contain bg-cream-50 shadow-[var(--shadow-raised)] ring-1 ring-white/60',
+          'rounded-t-[2rem] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-w-lg sm:rounded-[2rem] sm:pb-6',
           className,
         )}
       >
-        <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-cream-300 sm:hidden" aria-hidden />
-        <div className="flex items-start gap-3 px-5 pt-4 pb-2">
+        <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-cream-300 sm:hidden" aria-hidden />
+        <div className="sticky top-0 z-10 flex items-start gap-3 bg-cream-50/90 px-5 pt-4 pb-3 backdrop-blur sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-lg font-semibold text-ink">
+            <h2 id={titleId} className="text-xl font-bold text-ink">
               {title}
             </h2>
             {description && (
@@ -109,13 +109,13 @@ export function Sheet({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-9 place-items-center rounded-full text-ink-muted hover:bg-cream-200"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-cream-200/80 text-ink transition-transform hover:rotate-90 hover:bg-cream-300"
             aria-label="Close"
           >
             <X className="size-5" aria-hidden />
           </button>
         </div>
-        <div className="px-5 pt-2">{children}</div>
+        <div className="px-5 pt-1 sm:px-6">{children}</div>
       </div>
     </div>,
     document.body,

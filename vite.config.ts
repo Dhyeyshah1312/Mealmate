@@ -2,12 +2,45 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+
+/**
+ * Preload the two Latin fonts used above the fold (body + headings). Without this the browser
+ * only discovers them after the CSS and the route's JavaScript, which delays the largest paint.
+ */
+function preloadFonts(patterns: RegExp[]): Plugin {
+  return {
+    name: 'mealmate-preload-fonts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const files = Object.keys(ctx.bundle ?? {}).filter((f) => patterns.some((p) => p.test(f)));
+        return files.map((file) => ({
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'font',
+            type: 'font/woff2',
+            href: `/${file}`,
+            crossorigin: '',
+          },
+          injectTo: 'head' as const,
+        }));
+      },
+    },
+  };
+}
 
 const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
 
 export default defineConfig({
   plugins: [
+    preloadFonts([
+      /inter-latin-wght-normal-.*\.woff2$/,
+      /plus-jakarta-sans-latin-wght-normal-.*\.woff2$/,
+    ]),
     react(),
     tailwindcss(),
     VitePWA({
@@ -87,7 +120,12 @@ export default defineConfig({
             // Only pages with forms and the calendar need these; keep them off the first load.
             { name: 'zod', test: /node_modules[\\/]zod[\\/]/ },
             { name: 'astronomy', test: /node_modules[\\/]astronomy-engine[\\/]/ },
-            { name: 'vendor', test: /node_modules[\\/]/ },
+            // motion is left ungrouped so its lazily-loaded animation features (LazyMotion) stay
+            // in their own async chunk instead of being merged into the start-up vendor chunk.
+            {
+              name: 'vendor',
+              test: /node_modules[\\/](?!(framer-motion|motion|motion-dom|motion-utils)[\\/])/,
+            },
           ],
         },
       },
@@ -103,6 +141,9 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['src/**/*.test.{ts,tsx}'],
           setupFiles: ['./src/test/setup.ts'],
+          // Image-rich screens (month grid, week board) render large DOMs; jsdom is slow with them
+          // when the whole suite runs in parallel. Real-browser speed is covered by e2e/Lighthouse.
+          testTimeout: 15_000,
         },
       },
       {

@@ -198,7 +198,7 @@ export function CalendarSettingsCard() {
                 <input
                   type="radio"
                   name="convention"
-                  className="mt-0.5 size-4 accent-sage-600"
+                  className="mt-0.5 size-4 accent-brand-600"
                   value={c.code}
                   checked={v.convention === c.code}
                   disabled={disabled || !c.implemented}
@@ -292,7 +292,7 @@ export function CalendarSettingsCard() {
                 <label key={t} className="flex items-start gap-3">
                   <input
                     type="checkbox"
-                    className="mt-0.5 size-4 accent-sage-600"
+                    className="mt-0.5 size-4 accent-brand-600"
                     checked={v.types.includes(t)}
                     disabled={disabled}
                     onChange={(e) => set({ types: toggle(v.types, t, e.target.checked) })}

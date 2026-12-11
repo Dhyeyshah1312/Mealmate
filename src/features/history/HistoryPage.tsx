@@ -13,6 +13,7 @@ import {
   TextInput,
 } from '@/components/ui';
 import { SECTIONS } from '@/app/navigation';
+import { heroImage } from '@/lib/media/resolve';
 import {
   entrySummary,
   hasDishes,
@@ -39,7 +40,12 @@ export default function HistoryPage() {
   const [tab, setTab] = useState<Tab>('history');
   return (
     <>
-      <PageHeader title={SECTIONS.history.label} description={SECTIONS.history.description} />
+      <PageHeader
+        title={SECTIONS.history.label}
+        description={SECTIONS.history.description}
+        eyebrow="From the kitchen"
+        media={heroImage('hero-tadka')}
+      />
       <SegmentedControl
         label="View"
         className="mb-4"

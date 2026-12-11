@@ -184,7 +184,7 @@ function SuggestionSettingsForm({ prefs }: { prefs: PreferencesRow }) {
       <label className="flex items-start gap-3 text-sm">
         <input
           type="checkbox"
-          className="mt-0.5 size-5 accent-sage-600"
+          className="mt-0.5 size-5 accent-brand-600"
           checked={form.avoid}
           disabled={disabled}
           onChange={(e) => set('avoid', e.target.checked)}
