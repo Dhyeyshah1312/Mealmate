@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MealMate — Project Overview</title>
+<style>
+  :root {
+    --ink: #211B27;
+    --cream: #F7F3EC;
+    --coral: #F15B45;
+    --lime: #D7EB83;
+    --peach: #E9C9B4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: var(--coral); font-style: italic; }
+  .hero p { margin-top: 0.5rem; font-size: 1.1rem; opacity: 0.8; }
+  .hero .badges {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .badge-lime { background: var(--lime); color: var(--ink); }
+  .badge-coral { background: var(--coral); color: #fff; }
+  .badge-peach { background: var(--peach); color: var(--ink); }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--coral);
+    display: inline-block;
+  }
+  h3 { font-size: 1.1rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+  p, li { font-size: 0.95rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin-bottom: 0.35rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(33,27,39,0.08);
+  }
+  .card h4 {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--coral);
+    margin-bottom: 0.5rem;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .tag-alt { background: var(--peach); color: var(--ink); }
+  .tag-lime { background: var(--lime); color: var(--ink); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(33,27,39,0.08);
+  }
+  th, td { padding: 0.75rem 1rem; text-align: left; }
+  th {
+    background: var(--ink);
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tr:nth-child(even) td { background: rgba(33,27,39,0.03); }
+  td { border-bottom: 1px solid rgba(33,27,39,0.06); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+  .stat {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(33,27,39,0.08);
+  }
+  .stat .number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--coral);
+  }
+  .stat .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+    margin-top: 0.15rem;
+  }
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    opacity: 0.5;
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Meal<span>Mate</span></h1>
+  <p>Household Meal Planning &amp; Kitchen Management Platform</p>
+  <div class="badges">
+    <span class="badge badge-lime">PWA</span>
+    <span class="badge badge-coral">Real-time</span>
+    <span class="badge badge-peach">Multi-device</span>
+    <span class="badge badge-lime">Responsive</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <section>
+    <h2>What is MealMate?</h2>
+    <p>
+      MealMate is a full-stack Progressive Web App for Indian household meal planning, kitchen inventory management, and cook coordination.
+      It supports multi-member households where family members plan weekly menus, track kitchen stock, generate shopping lists, and coordinate with the household cook — all in real time.
+    </p>
+    <p style="margin-top:0.75rem">
+      Designed around the specific needs of Indian vegetarian (including Jain) cuisine, with awareness of religious holidays, cook holidays, fasting days, and regional food calendars.
+    </p>
+  </section>
+
+  <!-- PROJECT STATS -->
+  <section>
+    <h2>Project at a Glance</h2>
+    <div class="stats">
+      <div class="stat"><div class="number">190</div><div class="label">Source files</div></div>
+      <div class="stat"><div class="number">29</div><div class="label">Test files</div></div>
+      <div class="stat"><div class="number">22</div><div class="label">DB migrations</div></div>
+      <div class="stat"><div class="number">6,381</div><div class="label">Lines of SQL</div></div>
+      <div class="stat"><div class="number">12</div><div class="label">Feature modules</div></div>
+      <div class="stat"><div class="number">110</div><div class="label">Food photos</div></div>
+      <div class="stat"><div class="number">4</div><div class="label">Test viewports</div></div>
+      <div class="stat"><div class="number">262+</div><div class="label">E2E tests</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2>Core Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h4>Menu Planner</h4>
+        <p>Weekly drag-and-drop meal planning with lunch/dinner slots, copy day/week, saved combinations, draft approvals, and smart suggestions.</p>
+      </div>
+      <div class="card">
+        <h4>Indian Calendar</h4>
+        <p>Jain Panchang integration with Tithi awareness, religious holidays (central + Gujarat), fasting day detection, and cook holiday scheduling.</p>
+      </div>
+      <div class="card">
+        <h4>Dish Catalogue</h4>
+        <p>Full catalogue of Indian dishes organised by categories (Sabzi, Dal, Rice, Roti, Snacks, Sweets, etc.) with role-based classification (primary, accompaniment).</p>
+      </div>
+      <div class="card">
+        <h4>Kitchen Inventory</h4>
+        <p>Track food inventory across categories — spices, dairy, grains, oils. Monitor stock levels (OK, low, out) and expiry dates.</p>
+      </div>
+      <div class="card">
+        <h4>Shopping List</h4>
+        <p>Auto-generated from planned meals vs. available stock. Ingredient requirements calculated per dish. Shared lists across household members.</p>
+      </div>
+      <div class="card">
+        <h4>Meal History</h4>
+        <p>Track what was actually cooked vs. planned. Meal confirmation flow with status tracking (planned, cooked, skipped, outside food, fasting).</p>
+      </div>
+      <div class="card">
+        <h4>Smart Suggestions</h4>
+        <p>AI-powered meal suggestions based on past preferences, meal rules, cuisine variety, and nutritional balance. Quick-fill for the whole week.</p>
+      </div>
+      <div class="card">
+        <h4>Cook's View</h4>
+        <p>Dedicated interface for the household cook showing today's menu, preparation requirements, and special instructions. Distinct role with limited permissions.</p>
+      </div>
+      <div class="card">
+        <h4>Household Sharing</h4>
+        <p>Multi-member household management with invite links, role-based access (admin, member, cook), and real-time collaborative planning.</p>
+      </div>
+      <div class="card">
+        <h4>Dashboard</h4>
+        <p>At-a-glance overview: today's meals, weekly stats, upcoming holidays, stock alerts, and pending approvals — all in an editorial card layout.</p>
+      </div>
+      <div class="card">
+        <h4>PWA &amp; Offline</h4>
+        <p>Installable as a native-feeling app on mobile and desktop. Service worker with Workbox for offline resilience and asset caching.</p>
+      </div>
+      <div class="card">
+        <h4>Responsive Design</h4>
+        <p>Tested across 4 viewports: desktop (1280px), tablet (768px), mobile (Pixel 7), small phone (360px). Touch-optimised interactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section>
+    <h2>Technology Stack</h2>
+
+    <h3>Frontend</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag">React 19</span>
+      <span class="tag">TypeScript 6</span>
+      <span class="tag">Vite 8</span>
+      <span class="tag">Tailwind CSS 4</span>
+      <span class="tag">React Router 7</span>
+      <span class="tag">TanStack Query 5</span>
+      <span class="tag">Motion (Framer) 15</span>
+      <span class="tag">Lucide Icons</span>
+      <span class="tag">Zod 4</span>
+      <span class="tag">date-fns 4</span>
+    </div>
+
+    <h3>Backend &amp; Database</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag tag-alt">Supabase (PostgreSQL)</span>
+      <span class="tag tag-alt">Row-Level Security (RLS)</span>
+      <span class="tag tag-alt">PostgreSQL Functions (plpgsql)</span>
+      <span class="tag tag-alt">Supabase Auth</span>
+      <span class="tag tag-alt">Supabase Realtime</span>
+      <span class="tag tag-alt">22 SQL Migrations</span>
+    </div>
+
+    <h3>Testing</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag tag-lime">Vitest (Unit)</span>
+      <span class="tag tag-lime">Playwright (E2E)</span>
+      <span class="tag tag-lime">Testing Library</span>
+      <span class="tag tag-lime">PGlite (In-memory DB tests)</span>
+      <span class="tag tag-lime">jsdom</span>
+    </div>
+
+    <h3>Build, Tooling &amp; DevOps</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag">Vite 8 (bundler)</span>
+      <span class="tag">ESLint 9</span>
+      <span class="tag">Prettier</span>
+      <span class="tag">Sharp (image processing)</span>
+      <span class="tag">Workbox (service worker)</span>
+      <span class="tag">vite-plugin-pwa</span>
+    </div>
+
+    <h3>Deployment &amp; Hosting</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag tag-alt">Vercel (frontend hosting)</span>
+      <span class="tag tag-alt">Supabase Cloud (database)</span>
+      <span class="tag tag-alt">Git / GitHub</span>
+    </div>
+
+    <h3>Design &amp; Media</h3>
+    <div class="tag-list" style="margin-bottom:1rem">
+      <span class="tag tag-lime">Google Gemini (AI food photography)</span>
+      <span class="tag tag-lime">Sharp WebP pipeline</span>
+      <span class="tag tag-lime">Custom media manifest</span>
+      <span class="tag tag-lime">Dominant-colour placeholders</span>
+    </div>
+
+    <h3>AI-Assisted Development</h3>
+    <div class="tag-list">
+      <span class="tag">Claude Code (Anthropic)</span>
+      <span class="tag">Claude Opus 4.6</span>
+      <span class="tag">Google Gemini (image generation)</span>
+    </div>
+  </section>
+
+  <!-- DETAILED BREAKDOWN -->
+  <section>
+    <h2>Detailed Technology Breakdown</h2>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Technology</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Language</td><td>TypeScript 6</td><td>Primary language for all frontend code, strict type checking</td></tr>
+        <tr><td>Language</td><td>SQL (plpgsql)</td><td>Database migrations, RPC functions, row-level security policies</td></tr>
+        <tr><td>Language</td><td>HTML / CSS</td><td>Markup and styling via Tailwind utility classes</td></tr>
+        <tr><td>UI Framework</td><td>React 19</td><td>Component-based UI with hooks, Suspense, lazy loading</td></tr>
+        <tr><td>Styling</td><td>Tailwind CSS 4</td><td>Utility-first CSS framework with custom design tokens</td></tr>
+        <tr><td>Routing</td><td>React Router 7</td><td>Client-side routing with lazy route splitting, guards</td></tr>
+        <tr><td>State / Data</td><td>TanStack Query 5</td><td>Server state management, caching, invalidation, optimistic updates</td></tr>
+        <tr><td>Animation</td><td>Motion 15</td><td>Page transitions, micro-interactions, layout animations (LazyMotion)</td></tr>
+        <tr><td>Validation</td><td>Zod 4</td><td>Runtime schema validation for forms and API responses</td></tr>
+        <tr><td>Dates</td><td>date-fns 4 + @date-fns/tz</td><td>Date formatting, timezone-aware household date logic</td></tr>
+        <tr><td>Astronomy</td><td>astronomy-engine</td><td>Jain Panchang: moon phase, Tithi calculation for religious calendar</td></tr>
+        <tr><td>Icons</td><td>Lucide React</td><td>Consistent, tree-shakeable icon library</td></tr>
+        <tr><td>Fonts</td><td>Inter, Plus Jakarta Sans, Instrument Serif</td><td>Body text, headings, editorial accents (self-hosted via Fontsource)</td></tr>
+        <tr><td>Backend</td><td>Supabase</td><td>Managed PostgreSQL, Auth, Realtime subscriptions, Storage</td></tr>
+        <tr><td>Auth</td><td>Supabase Auth</td><td>Password-based profile sign-in (5 household profiles)</td></tr>
+        <tr><td>Security</td><td>Row-Level Security</td><td>Household data isolation — users only see their own household</td></tr>
+        <tr><td>Bundler</td><td>Vite 8</td><td>Fast dev server, optimised production builds, code splitting</td></tr>
+        <tr><td>PWA</td><td>vite-plugin-pwa + Workbox</td><td>Service worker generation, offline caching, install prompts</td></tr>
+        <tr><td>Images</td><td>Sharp</td><td>Build-time image pipeline: resize to multiple widths, convert to WebP</td></tr>
+        <tr><td>Unit Tests</td><td>Vitest + jsdom</td><td>Fast unit tests with DOM simulation and React Testing Library</td></tr>
+        <tr><td>DB Tests</td><td>PGlite</td><td>In-memory PostgreSQL for testing RLS policies and SQL functions</td></tr>
+        <tr><td>E2E Tests</td><td>Playwright</td><td>Cross-viewport browser tests: desktop, mobile, small-phone, tablet</td></tr>
+        <tr><td>Linting</td><td>ESLint 9 + typescript-eslint</td><td>Code quality enforcement, zero warnings policy</td></tr>
+        <tr><td>Formatting</td><td>Prettier</td><td>Consistent code formatting across the codebase</td></tr>
+        <tr><td>Hosting</td><td>Vercel</td><td>Edge-deployed frontend with automatic preview deploys</td></tr>
+        <tr><td>Source Control</td><td>Git + GitHub</td><td>Version control and collaboration</td></tr>
+        <tr><td>AI Photography</td><td>Google Gemini</td><td>Generated 110 realistic Indian food photos for the dish catalogue</td></tr>
+        <tr><td>AI Development</td><td>Claude Code (Opus 4.6)</td><td>AI pair-programming for architecture, implementation, and testing</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section>
+    <h2>Architecture</h2>
+    <div class="card" style="margin-bottom:1rem">
+      <h4>Frontend Architecture</h4>
+      <ul>
+        <li><strong>Feature-based modules:</strong> auth, calendar, cook, dashboard, history, household, inventory, planner, sharing, shopping, stock, suggestions</li>
+        <li><strong>Domain layer:</strong> Pure business logic (meals, rules, calendar, analytics, stock, suggestions) separated from UI</li>
+        <li><strong>Component library:</strong> Reusable UI primitives (Button, Sheet, Alert, Badge, Field, Toast, etc.) with consistent design tokens</li>
+        <li><strong>Media system:</strong> Build-time image pipeline generating WebP at multiple sizes with a typed manifest, dominant-colour placeholders, and lazy loading</li>
+        <li><strong>LazyMotion:</strong> Animation features loaded via requestIdleCallback to keep the initial bundle lean</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <h4>Database Architecture</h4>
+      <ul>
+        <li><strong>22 sequential migrations</strong> building from foundation to advanced features</li>
+        <li><strong>RLS everywhere:</strong> Every table enforces household-level isolation via Row-Level Security policies</li>
+        <li><strong>RPC functions:</strong> Complex operations (duplicate plans, approve suggestions, calculate ingredients) run server-side as PostgreSQL functions</li>
+        <li><strong>Holiday system:</strong> Central + Gujarat holiday tables with Jain calendar integration via astronomy calculations</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Testing Strategy</h4>
+      <ul>
+        <li><strong>Unit tests (Vitest):</strong> Domain logic, component behaviour, utility functions — fast feedback with jsdom</li>
+        <li><strong>Database tests (PGlite):</strong> RLS policies and SQL functions tested against real PostgreSQL, in-memory — no Docker required</li>
+        <li><strong>E2E tests (Playwright):</strong> Full user flows across 4 viewports (desktop 1280px, tablet 768px, mobile Pixel 7, small phone 360px)</li>
+        <li><strong>Lighthouse audits:</strong> Performance monitoring — mobile 85+, desktop 100</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESIGN -->
+  <section>
+    <h2>Design System</h2>
+    <div class="card">
+      <h4>Colour Palette</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem">
+        <div style="text-align:center">
+          <div style="width:60px;height:60px;border-radius:12px;background:#211B27"></div>
+          <div style="font-size:0.7rem;font-weight:700;margin-top:0.25rem">Ink<br>#211B27</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:60px;height:60px;border-radius:12px;background:#F7F3EC;border:1px solid #ddd"></div>
+          <div style="font-size:0.7rem;font-weight:700;margin-top:0.25rem">Cream<br>#F7F3EC</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:60px;height:60px;border-radius:12px;background:#F15B45"></div>
+          <div style="font-size:0.7rem;font-weight:700;margin-top:0.25rem">Coral<br>#F15B45</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:60px;height:60px;border-radius:12px;background:#D7EB83"></div>
+          <div style="font-size:0.7rem;font-weight:700;margin-top:0.25rem">Lime<br>#D7EB83</div>
+        </div>
+        <div style="text-align:center">
+          <div style="width:60px;height:60px;border-radius:12px;background:#E9C9B4"></div>
+          <div style="font-size:0.7rem;font-weight:700;margin-top:0.25rem">Peach<br>#E9C9B4</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem">
+      <div class="card">
+        <h4>Typography</h4>
+        <ul>
+          <li><strong>Headings:</strong> Plus Jakarta Sans (variable weight, extrabold)</li>
+          <li><strong>Body:</strong> Inter (variable weight, optimised for screens)</li>
+          <li><strong>Editorial accents:</strong> Instrument Serif (italic, for page titles)</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:1rem">
+      <div class="card">
+        <h4>UI Style</h4>
+        <ul>
+          <li>Premium editorial layout with glassmorphism accents</li>
+          <li>Photo-led cards with dominant-colour placeholder shimmer</li>
+          <li>Rounded corners (1.6rem cards, 2xl buttons), soft shadows</li>
+          <li>Micro-interactions: hover lifts, zoom-on-hover photos, spring animations</li>
+          <li>Ken Burns effect on hero images</li>
+          <li>Respects <code>prefers-reduced-motion</code> for all animations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA PIPELINE -->
+  <section>
+    <h2>Media Pipeline</h2>
+    <div class="card">
+      <h4>How it works</h4>
+      <ol style="padding-left:1.25rem">
+        <li>110 food photos generated via Google Gemini's web interface</li>
+        <li>Photos organised into batch folders by category (hero, categories, food items, stock)</li>
+        <li><code>npm run media:import</code> runs the Sharp-based pipeline</li>
+        <li>Each photo is resized to multiple widths (food: 320/640/960px, hero: 960/1920px)</li>
+        <li>Converted to WebP format for optimal compression</li>
+        <li>Dominant colour extracted for placeholder backgrounds</li>
+        <li>A typed <code>manifest.ts</code> is auto-generated with srcSet entries</li>
+        <li>The <code>FoodImage</code> component handles lazy loading, responsive sources, and monogram fallback</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section>
+    <h2>Security Model</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Household isolation:</strong> All data access enforced via PostgreSQL Row-Level Security — users can only read/write their own household's data</li>
+        <li><strong>Role-based access:</strong> Admin, member, and cook roles with different permissions (cooks can view menus but not edit plans)</li>
+        <li><strong>No secrets in frontend:</strong> Only the publishable Supabase key is used client-side; service_role key never touches the browser</li>
+        <li><strong>Auth:</strong> Password-based authentication via Supabase Auth with auto-provisioned profiles</li>
+        <li><strong>E2E test isolation:</strong> Tests run against a separate build with fake Supabase URLs — never touch production</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DEVELOPER WORKFLOW -->
+  <section>
+    <h2>Developer Workflow</h2>
+    <div class="card">
+      <h4>Commands</h4>
+      <table style="box-shadow:none">
+        <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>npm run dev</code></td><td>Start Vite dev server with HMR</td></tr>
+          <tr><td><code>npm run build</code></td><td>Production build with Vite</td></tr>
+          <tr><td><code>npm run preview</code></td><td>Preview production build locally</td></tr>
+          <tr><td><code>npm run typecheck</code></td><td>TypeScript type checking (tsc --noEmit)</td></tr>
+          <tr><td><code>npm run lint</code></td><td>ESLint with zero warnings policy</td></tr>
+          <tr><td><code>npm run format</code></td><td>Prettier code formatting</td></tr>
+          <tr><td><code>npm run test</code></td><td>Vitest unit + DB tests</td></tr>
+          <tr><td><code>npm run test:e2e</code></td><td>Playwright cross-viewport E2E tests</td></tr>
+          <tr><td><code>npm run check</code></td><td>Full CI pipeline: typecheck + lint + format + test</td></tr>
+          <tr><td><code>npm run media:import</code></td><td>Process photos → WebP + manifest</td></tr>
+          <tr><td><code>npm run gen:types</code></td><td>Generate TypeScript types from Supabase schema</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  MealMate &copy; 2026 &mdash; Built with React, Supabase &amp; Claude Code
+</div>
+
+</body>
+</html>

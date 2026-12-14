@@ -822,6 +822,12 @@ export class FakeSupabase {
       }
       return this.json(route, session());
     }
+    if (path === '/auth/v1/token' && method === 'POST') {
+      return this.json(route, session());
+    }
+    if (path === '/auth/v1/signup' && method === 'POST') {
+      return this.json(route, session());
+    }
     if (path === '/auth/v1/logout') return route.fulfill({ status: 204 });
     if (path === '/auth/v1/user') return this.json(route, USER);
 
@@ -887,6 +893,13 @@ export class FakeSupabase {
       this.bumpCurrent('settings');
       return this.json(route, [{ id }]);
     }
+    if (path === '/rest/v1/rpc/auto_join_household' && method === 'POST') {
+      if (this.memberships.length > 0) {
+        return this.json(route, this.memberships[0]!.household.id);
+      }
+      return this.json(route, null);
+    }
+
     if (path === '/rest/v1/rpc/create_household' && method === 'POST') {
       const b = req.postDataJSON() as Record<string, unknown>;
       this.created.push(b);

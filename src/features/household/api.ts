@@ -71,6 +71,12 @@ export async function fetchMemberships(userId: string): Promise<Membership[]> {
     .sort((a, b) => a.household.name.localeCompare(b.household.name));
 }
 
+export async function autoJoinHousehold(): Promise<string | null> {
+  const result = await requireSupabase().rpc('auto_join_household');
+  if (result.error) throw result.error;
+  return result.data as string | null;
+}
+
 export async function createHousehold(input: HouseholdDetailsInput): Promise<string> {
   return check(
     await requireSupabase().rpc('create_household', {

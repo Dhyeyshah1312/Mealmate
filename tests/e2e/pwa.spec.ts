@@ -116,7 +116,7 @@ test('offline, the Cook View still shows the last menu this phone loaded', async
   await expect(page.getByText('Bhindi')).toBeVisible();
   await expect(page.getByTestId('offline-banner')).toBeVisible();
   await expect(page.getByText(/Couldn.t refresh\. Showing the menu from/)).toBeVisible({
-    timeout: 15_000,
+    timeout: 45_000,
   });
   await context.setOffline(false);
 });

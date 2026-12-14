@@ -40,7 +40,7 @@ export default function SignInPage() {
         const { error: signUpError } = await sb.auth.signUp({
           email: profile.email,
           password: PASSWORD,
-          options: { data: { display_name: profile.name } },
+          options: { data: { display_name: profile.name, household_role: profile.role } },
         });
         if (signUpError) throw signUpError;
       } else if (signInError) {

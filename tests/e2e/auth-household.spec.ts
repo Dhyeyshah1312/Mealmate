@@ -12,27 +12,19 @@ test('signed-out visitors are sent to sign-in and returned afterwards', async ({
   await page.goto('/calendar');
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fcalendar$/);
 
-  await page.getByLabel('Email address').fill('family@example.com');
-  await page.getByRole('button', { name: 'Email me a sign-in code' }).click();
-  await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
-  expect(supabase.otpRequests).toEqual(['family@example.com']);
-
-  await page.getByLabel('Sign-in code').fill('000000');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('alert')).toContainText(/invalid or has expired/i);
-
-  await page.getByLabel('Sign-in code').fill('123456');
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('heading', { name: /who.s here/i })).toBeVisible();
+  await page.getByRole('button', { name: 'Dhyey' }).click();
   await expect(page).toHaveURL('/calendar');
   await expect(page.getByRole('heading', { level: 1, name: 'Calendar' })).toBeVisible();
 });
 
-test('invalid email is caught before anything is sent', async ({ page, supabase }) => {
+test('profile buttons are shown on sign-in page', async ({ page }) => {
   await page.goto('/sign-in');
-  await page.getByLabel('Email address').fill('not-an-email');
-  await page.getByRole('button', { name: 'Email me a sign-in code' }).click();
-  await expect(page.getByText('Enter a valid email address')).toBeVisible();
-  expect(supabase.otpRequests).toEqual([]);
+  await expect(page.getByRole('button', { name: 'Dhyey' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Prasham' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Smit' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Harsh' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hitesh Bhai' })).toBeVisible();
 });
 
 test('a new user sets up a household with Ahmedabad defaults', async ({ page, supabase }) => {

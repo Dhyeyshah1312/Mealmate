@@ -122,7 +122,7 @@ test.describe('accepting an invite', () => {
     household_name: 'Patel Home',
   };
 
-  test('signed out: sign in with a code, then join; the token leaves the address bar', async ({
+  test('signed out: sign in with a profile, then join; the token leaves the address bar', async ({
     page,
     supabase,
   }) => {
@@ -131,10 +131,7 @@ test.describe('accepting an invite', () => {
     await expect(page).toHaveURL('/invite');
     await page.getByRole('link', { name: 'Sign in to continue' }).click();
     await expect(page).toHaveURL(/\/sign-in\?next=%2Finvite$/);
-    await page.getByLabel('Email address').fill('family@example.com');
-    await page.getByRole('button', { name: 'Email me a sign-in code' }).click();
-    await page.getByLabel('Sign-in code').fill('123456');
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.getByRole('button', { name: 'Dhyey' }).click();
 
     await expect(page).toHaveURL('/invite');
     await expect(page.getByText('Join Patel Home as a member?')).toBeVisible();

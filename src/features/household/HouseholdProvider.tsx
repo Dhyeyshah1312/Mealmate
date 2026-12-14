@@ -2,7 +2,13 @@ import { useCallback, useMemo, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/features/auth/auth-context';
 import { householdKeys } from './keys';
-import { fetchMemberships, fetchProfile, setCurrentHousehold, type Profile } from './api';
+import {
+  autoJoinHousehold,
+  fetchMemberships,
+  fetchProfile,
+  setCurrentHousehold,
+  type Profile,
+} from './api';
 import {
   HouseholdContext,
   pickCurrent,
@@ -19,10 +25,19 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
     queryKey: householdKeys.session(userId ?? 'none'),
     enabled: userId !== null,
     queryFn: async () => {
-      const [profile, memberships] = await Promise.all([
+      let [profile, memberships] = await Promise.all([
         fetchProfile(userId!),
         fetchMemberships(userId!),
       ]);
+      if (memberships.length === 0) {
+        const joined = await autoJoinHousehold();
+        if (joined) {
+          [profile, memberships] = await Promise.all([
+            fetchProfile(userId!),
+            fetchMemberships(userId!),
+          ]);
+        }
+      }
       return { profile, memberships };
     },
   });

@@ -19,14 +19,14 @@ function renderAt(path: string, auth?: AuthState, household?: HouseholdState) {
 describe('route guards', () => {
   it('signed-out users are sent to sign-in, remembering where they were going', async () => {
     const router = renderAt('/planner?week=2', { status: 'signed-out' }, { status: 'idle' });
-    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /who.s here/i })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/sign-in');
     expect(router.state.location.search).toBe(`?next=${encodeURIComponent('/planner?week=2')}`);
   });
 
   it('signed-out at the root goes to sign-in without a next parameter', async () => {
     const router = renderAt('/', { status: 'signed-out' }, { status: 'idle' });
-    await screen.findByRole('heading', { name: 'Sign in' });
+    await screen.findByRole('heading', { name: /who.s here/i });
     expect(router.state.location.search).toBe('');
   });
 
